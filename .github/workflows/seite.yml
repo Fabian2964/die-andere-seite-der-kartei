@@ -2,11 +2,11 @@ name: Seite veröffentlichen
 # Veröffentlicht nur, wenn alle Prüfungen bestanden sind und Fabians Freigabe in projekt.json steht.
 on:
   push:
-    branches: [main, claude/project-thread-j37mzh]
+    branches: [main]
   workflow_run:
     workflows: [Daten aktualisieren]
     types: [completed]
-    branches: [main, claude/project-thread-j37mzh]
+    branches: [main]
 permissions:
   contents: read
 concurrency:
