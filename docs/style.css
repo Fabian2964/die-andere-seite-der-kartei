@@ -1,0 +1,92 @@
+:root{color-scheme:light dark;--bg:#f2f2f7;--karte:#fff;--text:#000;--grau:#5f5f63;--linie:#d1d1d6;--blau:#0066cc;--rot:#b3261e;--feld:#e5e5ea;--gelb:#fff6dc;--gelbtext:#5c4300;--balken:#3a3a3c;--mittel:#8e8e93;--hell:#c7c7cc}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--karte:#1c1c1e;--text:#fff;--grau:#aeaeb2;--linie:#38383a;--blau:#5aabff;--rot:#ff8a80;--feld:#2c2c2e;--gelb:#33290f;--gelbtext:#ffd98a;--balken:#e5e5ea;--mittel:#8e8e93;--hell:#545458}}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:clamp(28px,7.4vw,46px);overflow-wrap:break-word;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(23px,5vw,28px);line-height:1.2;letter-spacing:-.01em;margin:0 0 8px}
+h2:focus{outline:none}
+h3{font-size:17px;margin:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+h3 span{font-weight:400;color:var(--grau)}
+h4{font-size:17px;margin:0}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blau)}
+.vorspann{font-size:clamp(18px,4.4vw,21px);color:var(--grau);max-width:44ch}
+.hinweis{color:var(--grau);font-size:14px;margin:8px 0}
+.summe{font-size:19px}
+main>section,main>details{margin-top:56px}
+button{font:inherit;color:var(--blau);background:var(--karte);border:0;border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer}
+:is(input,button,summary,a):focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+.karte,details{background:var(--karte);border-radius:14px}
+.karte{padding:16px}
+.warnung{color:var(--rot);font-weight:600}
+[hidden]{display:none!important}
+
+#form{margin-top:24px}
+#form label{display:block;font-weight:600;margin-bottom:8px}
+.suchzeile{display:flex;flex-wrap:wrap;gap:8px}
+.feld{position:relative;flex:1 1 260px}
+.feld input{font:inherit;font-size:19px;width:100%;min-height:52px;padding:10px 16px;color:var(--text);background:var(--karte);border:1px solid var(--mittel);border-radius:12px}
+.feld input::placeholder{color:var(--grau);opacity:1}
+#naehe{min-height:52px}
+#vorschlaege{position:absolute;z-index:2;left:0;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:var(--karte);border:1px solid var(--linie);border-radius:12px;box-shadow:0 12px 32px rgb(0 0 0/.22)}
+#vorschlaege li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;min-height:44px;padding:6px 10px;border-radius:8px;cursor:pointer}
+#vorschlaege li:hover,#vorschlaege li[aria-selected=true]{background:var(--feld)}
+#vorschlaege small{color:var(--grau);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{background:var(--feld);color:var(--text);font-size:15px;padding:6px 14px}
+
+.spalten{display:grid;gap:24px 32px;grid-template-columns:minmax(0,1fr);margin-top:32px}
+#karte{position:relative;height:300px;border-radius:14px;overflow:hidden;background:var(--feld)}
+#svg{display:block;width:100%;height:100%;cursor:pointer}
+circle{fill:var(--balken);fill-opacity:.75;stroke:var(--karte)}
+circle.an{fill:var(--rot);fill-opacity:1}
+figure{margin:0}
+.zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
+.zoom button{padding:0 14px;box-shadow:0 1px 5px rgb(0 0 0/.3);font-size:15px}
+@media (prefers-color-scheme:dark){.grund{filter:invert(1) hue-rotate(180deg) brightness(.85)}}
+@media (max-width:819px){.kartenspalte{grid-row:1}}
+@media (min-width:820px){.spalten{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kartenspalte figure{position:sticky;top:16px}#karte{height:min(560px,calc(100vh - 90px))}}
+
+.haus{margin-top:12px}
+.haus ul{list-style:none;margin:0;padding:0}
+.person{padding:12px 0;border-top:1px solid var(--linie)}
+.haus h3{padding-bottom:12px;color:var(--grau);font-size:15px}
+.person:last-child{padding-bottom:0}
+.person p{margin:2px 0 4px}
+.person a{display:inline-block;padding:4px 0;font-size:15px}
+.person.gesucht h4{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--rot)}
+.person .abweichung{font-size:14px;background:var(--gelb);color:var(--gelbtext);border-radius:8px;padding:6px 10px;margin:6px 0}
+.breit{width:100%;margin-top:12px;font-weight:600}
+.strassen{list-style:none;margin:0;padding:4px 16px}
+.strassen li{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--grau);font-variant-numeric:tabular-nums}
+.strassen li+li{border-top:1px solid var(--linie)}
+.strassen button{flex:1;text-align:left;padding:8px 0;border-radius:4px}
+
+.balken{list-style:none;margin:16px 0 0;display:grid;gap:14px}
+.balken li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.balken li>span:first-child{grid-column:1/-1}
+.bahn{height:14px}
+.strich{display:block;height:100%;background:var(--balken);border-radius:0 4px 4px 0}
+.wert{font-weight:600;font-variant-numeric:tabular-nums;min-width:2.2em;text-align:right}
+@media (min-width:700px){.balken li{grid-template-columns:21em minmax(0,1fr) auto}.balken li>span:first-child{grid-column:auto}}
+
+.anteile{display:flex;gap:2px;height:28px;margin:4px 0 14px;border-radius:6px;overflow:hidden}
+.anteile span{flex-basis:0}
+.anteile .zuerkannt{background:var(--balken)}.anteile .abgelehnt{background:var(--rot)}.anteile .sonstige{background:var(--mittel)}
+.legende{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0}
+.legende div{display:flex;flex-direction:column-reverse;border-left:4px solid;padding-left:10px}
+.legende .zuerkannt{border-color:var(--balken)}.legende .abgelehnt{border-color:var(--rot)}.legende .sonstige{border-color:var(--mittel)}
+.legende dd{margin:0;font-size:24px;font-weight:700;line-height:1.2}
+.legende dt{font-size:15px;color:var(--grau)}
+.fakten{display:grid;gap:12px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.fakten p{margin:0}
+.gross{font-size:40px;font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:4px!important}
+.schritte{margin:16px 0 0;padding-left:40px;display:grid;gap:14px}
+.schritte li::marker{font-weight:700;color:var(--grau)}
+
+summary{min-height:44px;padding:11px 16px;cursor:pointer;color:var(--blau);font-weight:600}
+.methodik p{padding:0 16px;font-size:16px}
+.methodik ul{margin:0 0 12px;padding:0 16px 0 36px;font-size:15px;display:grid;gap:8px;overflow-wrap:anywhere}
+.fuss{margin-top:24px}

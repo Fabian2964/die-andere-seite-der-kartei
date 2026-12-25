@@ -1,0 +1,289 @@
+{
+ "wikipedia": 2429,
+ "liste": 2397,
+ "bestaetigt": 2357,
+ "ohneAbweichung": 2001,
+ "tot": 1525,
+ "nurWikipedia": 72,
+ "nurListe": 40,
+ "deportationstage": [
+  {
+   "tag": "1941-10-19",
+   "anzahl": 130,
+   "ziel": "Litzmannstadt (Łódź)"
+  },
+  {
+   "tag": "1942-09-15",
+   "anzahl": 100,
+   "ziel": "Theresienstadt"
+  },
+  {
+   "tag": "1941-11-11",
+   "anzahl": 73,
+   "ziel": "Minsk"
+  },
+  {
+   "tag": "1941-11-22",
+   "anzahl": 72,
+   "ziel": "Kaunas"
+  },
+  {
+   "tag": "1942-09-01",
+   "anzahl": 59,
+   "ziel": "Theresienstadt"
+  },
+  {
+   "tag": "1942-08-18",
+   "anzahl": 49,
+   "ziel": "Theresienstadt"
+  }
+ ],
+ "deportierteAnDiesenTagen": 483,
+ "offeneAdressen": {
+  "Mainzer Landstraße 23": 2,
+  "Franz-Rücker-Allee 5": 1,
+  "Blanchardstraße 20": 1,
+  "Karl-Flesch-Straße 27": 1,
+  "Maximilianstraße 1": 1,
+  "Ebersheimstraße 5": 1,
+  "Ankergasse 3-5": 1,
+  "Kostheimer Straße 9": 2,
+  "Mainzer Landstraße 281–291": 1,
+  "Wilhelm-Leuschner-Straße 69–77": 1,
+  "Adolf-Haeuser-Straße 14": 1,
+  "Hostatostraße 1": 1,
+  "Königsteiner Straße 48": 1,
+  "Rechneigrabenstraße 5": 1,
+  "Fischerfeldstraße 12": 1,
+  "Rechneigrabenstraße 18–20": 1,
+  "Mainstraße 8": 1,
+  "Schwedenpfad 21": 1,
+  "Goldsteinstraße 149 / Ecke Hahnstraße": 1,
+  "Goldsteinstraße 145": 1,
+  "Goldsteinstraße 114": 1,
+  "Fürstenbergerstraße 171": 1,
+  "Friedberger Landstraße 120": 1,
+  "Eckenheimer Landstraße 30": 1,
+  "Stettenstraße 4": 1,
+  "Wolfsgangstraße 16": 1,
+  "Querstraße 6": 1,
+  "Baumweg 41": 1,
+  "Cronstettenstrasse 1": 1,
+  "Bergerstraße 72": 1,
+  "Voelckerstraße 11": 1,
+  "Brahmsstraße 8": 4,
+  "Bäckerweg 43": 1,
+  "Sandweg 31": 1,
+  "Musikantenweg 45": 1,
+  "Hallgartenstraße 36": 1,
+  "Musikantenweg 34": 1,
+  "Brüder-Grimm-Straße 35": 1,
+  "Uhlandstraße 38": 1,
+  "Hanauer Landstraße 314-326": 1,
+  "Grüne Straße 42": 1,
+  "Röderbergweg 41": 1,
+  "Alt Rödelheim 6": 1,
+  "Mittlerer Hasenpfad 12": 1,
+  "Offenbacher Landstraße 224": 1,
+  "Schulstraße 8": 1,
+  "Westerbachstraße 300": 1,
+  "Joseph Fridoline Roth": 1,
+  "Wolfsgangstraße 98": 3,
+  "Henry-Budge-Straße 68": 1,
+  "Feldbergstraße 31": 1,
+  "Liebigstraße 35": 2,
+  "Hansaallee 146a": 1,
+  "Hansaallee 12": 1,
+  "Schumannstraße 69": 1,
+  "Kronberger Straße 6": 1,
+  "Gärtnerweg 2": 1,
+  "Fellnerstraße 5": 2,
+  "Bockenheimer Landstraße 69": 1,
+  "Westendstraße 92": 1,
+  "Oberlindau 108": 1,
+  "Eschersheimer Landstraße 107": 1,
+  "Auf der Körnerwiese 10": 1
+ },
+ "seiten": [
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Altstadt",
+   "version": 273022242,
+   "stand": "2026-12-13"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Bahnhofsviertel",
+   "version": 271562419,
+   "stand": "2026-10-23"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Bergen-Enkheim",
+   "version": 270755789,
+   "stand": "2026-09-24"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Bockenheim",
+   "version": 273267986,
+   "stand": "2026-12-21"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Bornheim",
+   "version": 270198931,
+   "stand": "2026-09-03"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Dornbusch",
+   "version": 273293889,
+   "stand": "2026-12-22"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Eckenheim",
+   "version": 267682554,
+   "stand": "2026-06-04"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Eschersheim",
+   "version": 271886121,
+   "stand": "2026-11-04"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Fechenheim",
+   "version": 270504947,
+   "stand": "2026-09-15"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Gallus",
+   "version": 273022274,
+   "stand": "2026-12-13"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Ginnheim",
+   "version": 272194656,
+   "stand": "2026-11-15"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Griesheim",
+   "version": 250792813,
+   "stand": "2024-11-29"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Gutleutviertel",
+   "version": 270773761,
+   "stand": "2026-09-25"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Harheim",
+   "version": 249985418,
+   "stand": "2024-11-02"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Hausen",
+   "version": 249983518,
+   "stand": "2024-11-02"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Heddernheim",
+   "version": 265957249,
+   "stand": "2026-04-06"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Höchst",
+   "version": 266359520,
+   "stand": "2026-04-20"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Innenstadt",
+   "version": 273306330,
+   "stand": "2026-12-23"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Nied",
+   "version": 264325669,
+   "stand": "2026-02-15"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Nieder-Eschbach",
+   "version": 270693663,
+   "stand": "2026-09-22"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Niederrad",
+   "version": 273275890,
+   "stand": "2026-12-22"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Niederursel",
+   "version": 266024911,
+   "stand": "2026-04-09"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Nordend",
+   "version": 273308642,
+   "stand": "2026-12-23"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Oberrad",
+   "version": 273022574,
+   "stand": "2026-12-13"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Ostend",
+   "version": 273022727,
+   "stand": "2026-12-13"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Praunheim",
+   "version": 249985559,
+   "stand": "2024-11-02"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Riederwald",
+   "version": 249985567,
+   "stand": "2024-11-02"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Rödelheim",
+   "version": 273022755,
+   "stand": "2026-12-13"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Römerstadt",
+   "version": 264324900,
+   "stand": "2026-02-15"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Sachsenhausen",
+   "version": 273267900,
+   "stand": "2026-12-21"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Schwanheim",
+   "version": 270698063,
+   "stand": "2026-09-22"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Seckbach",
+   "version": 266025266,
+   "stand": "2026-04-09"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Sindlingen",
+   "version": 249985616,
+   "stand": "2024-11-02"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Sossenheim",
+   "version": 272183195,
+   "stand": "2026-11-15"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Unterliederbach",
+   "version": 264325807,
+   "stand": "2026-02-15"
+  },
+  {
+   "name": "Liste der Stolpersteine in Frankfurt-Westend",
+   "version": 273307025,
+   "stand": "2026-12-23"
+  }
+ ]
+}

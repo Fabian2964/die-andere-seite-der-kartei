@@ -1,0 +1,114 @@
+[
+ {
+  "id": "wikipedia",
+  "name": "Wikipedia: Listen der Stolpersteine in Frankfurt am Main",
+  "url": "https://de.wikipedia.org/wiki/Liste_der_Stolpersteine_in_Frankfurt_am_Main",
+  "rolle": "Hauptdaten",
+  "zweck": "Namen, Adressen, Lebensdaten und Koordinaten. Die aufbereiteten Daten dieser Seite stehen unter derselben Lizenz.",
+  "lizenz": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+   "status": "frei"
+  },
+  "stand": "2026-12-23",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "initiative",
+  "name": "Initiative Stolpersteine Frankfurt am Main: Gesamtliste",
+  "url": "https://www.stolpersteine-frankfurt.de/de/dokumentation",
+  "rolle": "Hauptdaten",
+  "zweck": "Zweite Quelle für den Abgleich jeder Person. Die Liste selbst wird hier nicht veröffentlicht, nur einzelne abweichende Angaben sind genannt.",
+  "lizenz": {
+   "name": "keine Angabe, nur Abgleich",
+   "url": "https://www.stolpersteine-frankfurt.de/de/impressum",
+   "status": "nur Abgleich"
+  },
+  "stand": "2026-11-06",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "nach jeder Verlegung, etwa zweimal im Jahr",
+  "hoechstalterMonate": 14
+ },
+ {
+  "id": "karte",
+  "name": "TopPlusOpen, Bundesamt für Kartographie und Geodäsie",
+  "url": "https://gdz.bkg.bund.de/index.php/default/wms-topplusopen-wms-topplus-open.html",
+  "rolle": "Ergänzung",
+  "zweck": "Kartenhintergrund, © BKG 2026, mit Datenquellen nach sgx.geodatenzentrum.de/web_public/Datenquellen_TopPlus_Open.pdf",
+  "lizenz": {
+   "name": "Datenlizenz Deutschland Namensnennung 2.0",
+   "url": "https://www.govdata.de/dl-de/by-2-0",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 36
+ },
+ {
+  "id": "bmf",
+  "name": "Bundesministerium der Finanzen: Leistungen der öffentlichen Hand auf dem Gebiet der Wiedergutmachung",
+  "url": "https://www.afw-lff.rlp.de/fileadmin/user_upload/AFW/PDF/entschaedigungsleistungen/Leistungenderoeffentlichenhand.pdf",
+  "rolle": "Ergänzung",
+  "zweck": "Zahl der Anträge nach dem Bundesentschädigungsgesetz von 1953 bis 1987. Später wurde nicht mehr gezählt.",
+  "lizenz": {
+   "name": "einzelne Zahlen mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2011-12-31",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "abgeschlossene Zählung",
+  "hoechstalterMonate": 600
+ },
+ {
+  "id": "beg",
+  "name": "Bundesentschädigungsgesetz, § 45",
+  "url": "https://www.gesetze-im-internet.de/beg/__45.html",
+  "rolle": "Ergänzung",
+  "zweck": "Höhe der Haftentschädigung",
+  "lizenz": {
+   "name": "amtliches Werk, gemeinfrei",
+   "url": "https://www.gesetze-im-internet.de/urhg/__5.html",
+   "status": "frei"
+  },
+  "stand": "2026-11",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "bundestag",
+  "name": "Wissenschaftliche Dienste des Bundestags: Entschädigungsleistungen für verfolgte Sinti und Roma (WD 1 – 023/11)",
+  "url": "https://www.bundestag.de/resource/blob/407942/a2d0a3a7646ea97fa4f77a6aed9d96e2/WD-1-023-11-pdf.pdf",
+  "rolle": "Ergänzung",
+  "zweck": "Rechtsprechung des Bundesgerichtshofs 1956 und 1963",
+  "lizenz": {
+   "name": "Fakten mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2011-03-21",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "einmalig",
+  "hoechstalterMonate": 600
+ },
+ {
+  "id": "archiv",
+  "name": "Hessisches Landesarchiv: Entschädigungsakten, Abteilung 518",
+  "url": "https://landesarchiv.hessen.de/nutzen-forschen/genealogie/quellen-nachkriegszeit/entschaedigungsakten",
+  "rolle": "Ergänzung",
+  "zweck": "Bestand, Umfang und Zugang zu den Entschädigungsakten",
+  "lizenz": {
+   "name": "Fakten mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-25",
+  "rhythmus": "unregelmäßig",
+  "hoechstalterMonate": 24
+ }
+]

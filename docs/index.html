@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Wer wurde in Ihrer Straße verfolgt? 2.357 Frankfurter Schicksale aus der NS-Zeit, in zwei Quellen abgeglichen.">
+<title>Die andere Seite der Kartei: Verfolgte in Ihrer Straße</title>
+<link rel="icon" href="symbol.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Die andere Seite der Kartei</h1>
+  <p class="vorspann">Die NSDAP-Mitgliederkartei zeigt, wer dabei war. Hier sehen Sie, wer verfolgt wurde: <span id="anzahl">2.357</span> Menschen aus Frankfurt, Straße für Straße.</p>
+</header>
+<p id="warnung" class="karte warnung" role="status" hidden>Diese Daten sind älter als vorgesehen. Bitte prüfen Sie Angaben bei den verlinkten Quellen.</p>
+
+<form id="form" role="search" autocomplete="off">
+  <label for="eingabe">Wer wohnte in Ihrer Straße?</label>
+  <div class="suchzeile">
+    <div class="feld">
+      <input id="eingabe" type="text" role="combobox" aria-expanded="false" aria-controls="vorschlaege" aria-autocomplete="list" placeholder="Straße, Stadtteil oder Name" spellcheck="false" enterkeyhint="search">
+      <ul id="vorschlaege" role="listbox" aria-label="Vorschläge" hidden></ul>
+    </div>
+    <button id="naehe" type="button">In meiner Nähe</button>
+  </div>
+  <div id="einstieg" class="chips" aria-label="Beispiele" role="group"></div>
+</form>
+
+<div class="spalten">
+<section id="ergebnis" aria-live="polite" aria-label="Ergebnis"><p class="hinweis" id="leer">Die Daten werden geladen.</p></section>
+<section class="kartenspalte" aria-label="Karte">
+  <figure>
+    <div id="karte">
+      <svg id="svg" role="img" aria-label="Karte der Adressen in Frankfurt. Alle Adressen stehen auch in der Liste."></svg>
+      <div class="zoom"><button id="gross" type="button" aria-label="Karte vergrößern">+</button><button id="klein" type="button" aria-label="Karte verkleinern">−</button><button id="ganz" type="button">Ganz Frankfurt</button></div>
+    </div>
+    <figcaption class="hinweis">Jeder Punkt ist eine Adresse. <span id="ohnePunkt"></span> Karte: © BKG 2026, dl-de/by-2-0</figcaption>
+  </figure>
+</section>
+</div>
+
+<section aria-labelledby="t-tage">
+  <h2 id="t-tage">Sechs Tage, <span id="tageSumme"></span> Menschen</h2>
+  <p>Für so viele der Menschen auf dieser Seite nennen beide Quellen einen dieser sechs Tage als Datum einer Deportation. Tatsächlich waren es weit mehr: Nicht für alle liegt ein Stolperstein.</p>
+  <ol id="tage" class="karte balken"></ol>
+</section>
+
+<section aria-labelledby="t-geld">
+  <h2 id="t-geld">Nach 1945: Entschädigung auf Antrag</h2>
+  <p>Geld bekam in der Bundesrepublik nur, wer einen Antrag stellte. Weniger als die Hälfte der Anträge wurde zuerkannt.</p>
+  <div class="karte">
+    <p><strong id="antraege"></strong> Anträge nach dem Bundesentschädigungsgesetz, 1953 bis 1987</p>
+    <div id="anteile" class="anteile" aria-hidden="true"></div>
+    <dl id="legende" class="legende"></dl>
+    <p class="hinweis">Gezählt sind Anträge, nicht Menschen. Wie viele Menschen sie stellten, wurde nicht erfasst.</p>
+  </div>
+  <div class="fakten">
+    <div class="karte"><p class="gross" id="haft"></p><p>gab es für jeden vollen Monat Freiheitsentziehung. Für ein Jahr waren das <span id="haftjahr"></span>.</p></div>
+    <div class="karte"><p class="gross">1956</p><p>entschied der Bundesgerichtshof, Sinti und Roma seien erst ab März 1943 aus rassischen Gründen verfolgt worden. Für die Zeit davor gingen sie damit in der Regel leer aus. 1963 gab das Gericht diese Rechtsprechung auf.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="akte">
+  <h2 id="akte">So finden Sie eine Entschädigungsakte</h2>
+  <p>Die Akten belegen Haftzeiten, verlorenes Eigentum und die Folgen von Folter. Ob es zu einer bestimmten Person eine Akte gibt, zeigt erst die Suche im Archiv.</p>
+  <ol class="karte schritte">
+    <li><strong>Name und Geburtsdatum notieren.</strong> Bei Menschen, die noch leben könnten, zeigt diese Seite nur das Geburtsjahr.</li>
+    <li><strong>In Wiesbaden suchen.</strong> Das Hessische Hauptstaatsarchiv verwahrt knapp <span id="akten"></span> Entschädigungsakten aus ganz Hessen. <a href="https://arcinsys.hessen.de/arcinsys/list.action?nodeid=g81576&amp;page=1&amp;sorting=41&amp;reload=true" rel="noopener">Abteilung 518 im Archivsystem Arcinsys</a></li>
+    <li><strong>Nichts gefunden?</strong> Der Antrag kann auch in einem anderen Bundesland gestellt worden sein. Das klärt die <a href="https://landesarchiv.hessen.de/sites/landesarchiv.hessen.de/files/2022-12/hla_handreichung_fuer_genealogen.pdf" rel="noopener">Bundeszentralkartei in Düsseldorf</a>. Bundesweit hilft das <a href="https://www.archivportal-d.de/themenportale/wiedergutmachung" rel="noopener">Themenportal Wiedergutmachung</a>.</li>
+    <li><strong>Akte einsehen.</strong> Personenbezogene Akten sind in Hessen bis zehn Jahre nach dem Tod geschützt. Eine Verkürzung <a href="https://landesarchiv.hessen.de/nutzen-forschen/schutzfristen" rel="noopener">lässt sich beantragen</a>.</li>
+  </ol>
+</section>
+
+<details class="methodik">
+  <summary>Methodik, Quellen und Grenzen</summary>
+  <p><strong>Wer hier steht.</strong> Menschen, für die in Frankfurt ein Stolperstein liegt. Der Stein liegt meist vor der letzten frei gewählten Wohnung. Das ist nur ein Teil der Verfolgten: Steht in Ihrer Straße niemand, heißt das nicht, dass dort niemand verfolgt wurde.</p>
+  <p id="abgleichText"></p>
+  <p><strong>Abweichungen.</strong> Nennen die Quellen einen anderen Namen, Geburtstag, Todestag oder eine andere Hausnummer, steht das bei der Person. Welche Angabe stimmt, entscheidet diese Seite nicht. Einzelne Fehler können in beiden Quellen gleich sein. Straßen können heute anders heißen oder anders nummeriert sein.</p>
+  <p><strong>Schutz.</strong> Bei Menschen, die noch leben könnten, steht nur das Geburtsjahr. Ihre Eingaben und Ihr Standort bleiben auf Ihrem Gerät.</p>
+  <ul id="quellen"></ul>
+  <p>Fehler gefunden? <a href="https://github.com/Fabian2964/die-andere-seite-der-kartei/issues" rel="noopener">Hier melden</a>. Dort liegen auch Programm und Daten.</p>
+</details>
+<p class="hinweis fuss">Prototyp, kein redaktionelles Angebot eines Verlags.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

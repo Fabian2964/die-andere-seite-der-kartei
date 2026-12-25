@@ -1,0 +1,8 @@
+{
+  "id": "opfer-kartei",
+  "titel": "Die andere Seite der Kartei",
+  "kernfrage": "Wer wurde in meiner Straße von den Nationalsozialisten verfolgt?",
+  "eingabe": "Straße, Stadtteil oder Name, alternativ der Standort",
+  "zusatznutzen": "Jede Person ist in zwei Quellen abgeglichen, Widersprüche sind sichtbar, und die Seite führt weiter zur Entschädigung nach 1945 und zur Akte im Archiv.",
+  "freigabe": { "von": "Fabian", "am": "2026-12-25" }
+}

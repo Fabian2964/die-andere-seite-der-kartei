@@ -1,0 +1,12 @@
+{
+ "stand": "2026-12-25",
+ "pruefenBis": "2027-12-31",
+ "werte": {
+  "antraege": { "wert": 4384138, "einheit": "Anträge nach dem BEG, 1.10.1953 bis 31.12.1987", "quellen": ["bmf"] },
+  "zuerkannt": { "wert": 2014142, "einheit": "Anträge", "quellen": ["bmf"] },
+  "abgelehnt": { "wert": 1246571, "einheit": "Anträge", "quellen": ["bmf"] },
+  "sonstige": { "wert": 1123425, "einheit": "Anträge, etwa zurückgenommen", "quellen": ["bmf"] },
+  "haftmonat": { "wert": 150, "einheit": "DM je vollem Monat Freiheitsentziehung", "quellen": ["beg"] },
+  "akten": { "wert": 100000, "einheit": "Entschädigungsakten in Abteilung 518, knapp", "quellen": ["archiv"] }
+ }
+}
