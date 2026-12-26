@@ -1,8 +1,9 @@
 import { standText, ueberfaellig, zuAlt } from "./aktuell.js";
 import { baueKarte } from "./karte.js";
+import { meter } from "./geo.js";
+import { STAEDTE } from "./staedte.js";
 import { baueVerzeichnis, inDerNaehe, lesbar, vorschlaege } from "./suche.js";
 
-const BIOGRAFIEN = "https://frankfurt.de/frankfurt-entdecken-und-erleben/stadtportrait/stadtgeschichte/stolpersteine/";
 const HAEUSER_ZUERST = 6;
 const $ = id => document.getElementById(id);
 const zahl = n => n.toLocaleString("de-DE");
@@ -20,7 +21,7 @@ async function lade(datei) {
   return antwort.json();
 }
 
-let verzeichnis, karte;
+let verzeichnis, karte, stadt, quellen, werte, auswertungen;
 
 function zeigePerson(p) {
   const abweichend = p.h
@@ -28,9 +29,9 @@ function zeigePerson(p) {
     : null;
   return el("li", { className: "person" },
     el("h4", { textContent: p.n }),
-    el("p", { textContent: p.z.length ? lesbar(p.z) : "Zum Schicksal nennt die Wikipedia noch nichts." }),
+    el("p", { textContent: p.z.length ? lesbar(p.z) : "Zum Schicksal nennt die Quelle noch nichts." }),
     abweichend,
-    p.b ? el("a", { href: BIOGRAFIEN + p.b, rel: "noopener", textContent: "Biografie bei der Stadt Frankfurt", ariaLabel: `Biografie bei der Stadt Frankfurt: ${p.n}` }) : null);
+    p.b ? el("a", { href: stadt.linkBasis + p.b, rel: "noopener", textContent: stadt.linkText, ariaLabel: `${stadt.linkText}: ${p.n}` }) : null);
 }
 
 function zeigeHaus(haus) {
@@ -43,7 +44,7 @@ function zeigeHaus(haus) {
 function zeigeErgebnis({ titel, unterzeile, haeuser, hinweis, alle = false, ziel }) {
   const leute = haeuser.flatMap(h => h.personen), tot = leute.filter(p => p.t).length;
   const satz = [`${menschen(leute.length)} an ${haeuser.length === 1 ? "einer Adresse" : `${haeuser.length} Adressen`}.`];
-  if (tot) satz.push(tot === leute.length && tot > 1 ? "Für alle nennen beide Quellen den Tod in der NS-Zeit oder an ihren Folgen." : `Für ${tot === 1 ? "einen Menschen" : zahl(tot)} nennen beide Quellen den Tod in der NS-Zeit oder an ihren Folgen.`);
+  if (tot) satz.push(tot === leute.length && tot > 1 ? stadt.tod.alle : `Für ${tot === 1 ? "einen Menschen" : zahl(tot)} ${stadt.tod.rest}`);
   const sichtbar = alle ? haeuser : haeuser.slice(0, HAEUSER_ZUERST);
   const kopf = el("h2", { textContent: titel, tabIndex: -1 });
   $("ergebnis").replaceChildren(kopf, ...[
@@ -66,7 +67,7 @@ function zeigeErgebnis({ titel, unterzeile, haeuser, hinweis, alle = false, ziel
   }
 }
 
-const merke = (art, id) => history.replaceState(null, "", `#${art}=${id}`);
+const merke = (art, id) => history.replaceState(null, "", `${location.pathname}${stadt.id === STAEDTE[0].id ? "" : `?stadt=${stadt.id}`}#${art}=${id}`);
 
 function zeigeStrasse(strasse, person) {
   merke("strasse", strasse.id);
@@ -123,7 +124,7 @@ function markiere(i) {
 function schlageVor() {
   treffer = vorschlaege(verzeichnis, $("eingabe").value);
   $("vorschlaege").replaceChildren(...treffer.map((t, i) => {
-    const neben = t.art === "person" ? t.e.a : t.art === "stadtteil" ? `Stadtteil, ${menschen(t.e.anzahl)}` : menschen(t.e.anzahl);
+    const neben = t.art === "person" ? t.e.a : t.art === "stadtteil" ? `${stadt.teil}, ${menschen(t.e.anzahl)}` : menschen(t.e.anzahl);
     const li = el("li", { id: `v${i}`, role: "option" }, el("span", { textContent: t.e.name ?? t.e.n }), el("small", { textContent: neben }));
     li.addEventListener("pointerdown", e => e.preventDefault());
     li.addEventListener("click", () => { waehle(t); springe(); });
@@ -154,42 +155,59 @@ function bediene() {
     if (wahl) { waehle(wahl); springe(); }
     else if (feld.value.trim()) {
       schliesse();
-      melde("Kein Eintrag gefunden", `Zu „${feld.value.trim()}“ steht hier niemand. Das heißt nicht, dass dort niemand verfolgt wurde: Erfasst sind nur Menschen mit einem Stolperstein in Frankfurt, die in beiden Quellen stehen.`);
+      melde("Kein Eintrag gefunden", `Zu „${feld.value.trim()}“ steht hier niemand. Das heißt nicht, dass dort niemand verfolgt wurde: Erfasst sind nur Menschen mit einem Stolperstein in ${stadt.name}, die in beiden Quellen stehen.`);
     }
   });
   $("naehe").addEventListener("click", () => {
     if (!navigator.geolocation) return melde("Standort nicht verfügbar", "Bitte geben Sie eine Straße ein.");
     melde("Standort wird ermittelt", "Er bleibt auf Ihrem Gerät.");
-    navigator.geolocation.getCurrentPosition(({ coords }) => {
-      const haeuser = inDerNaehe(verzeichnis.haeuser, [coords.latitude, coords.longitude]);
-      if (!haeuser.length) return melde("Nichts in Ihrer Nähe", "Im Umkreis von 1,5 Kilometern ist keine Adresse verzeichnet. Dieser Prototyp umfasst nur Frankfurt am Main.");
+    navigator.geolocation.getCurrentPosition(async ({ coords }) => {
+      const hier = [coords.latitude, coords.longitude], [naechste] = [...STAEDTE].sort((a, b) => meter(hier, a.mitte) - meter(hier, b.mitte));
+      if (naechste !== stadt && meter(hier, naechste.mitte) < 30_000) await wechsle(naechste);
+      const haeuser = inDerNaehe(verzeichnis.haeuser, hier);
+      if (!haeuser.length) return melde("Nichts in Ihrer Nähe", `Im Umkreis von 1,5 Kilometern ist keine Adresse verzeichnet. Dieser Prototyp umfasst ${STAEDTE.map(s => s.name).join(", ").replace(/, ([^,]*)$/, " und $1")}.`);
       feld.value = "";
-      history.replaceState(null, "", location.pathname);
+      history.replaceState(null, "", location.pathname + location.search);
       zeigeErgebnis({ titel: "In Ihrer Nähe", unterzeile: "Luftlinie. Adressen ohne Koordinaten fehlen.", haeuser });
       springe();
     }, () => melde("Standort nicht freigegeben", "Bitte geben Sie eine Straße ein."), { maximumAge: 0, timeout: 15_000 });
   });
 }
 
-function zeigeQuellen(quellen, werte, auswertung) {
-  $("quellen").replaceChildren(...quellen.map(q => el("li", {},
+function zeigeQuellen(auswertung) {
+  const gemeinsam = quellen.filter(q => !STAEDTE.some(s => s.quellen.includes(q.id)) && (q.id !== "archiv" || stadt.id === "frankfurt") && !(q.id.startsWith("archiv-") && q.id !== `archiv-${stadt.id}`));
+  $("quellen").replaceChildren(...[...stadt.quellen.map(id => quellen.find(q => q.id === id)), ...gemeinsam].map(q => el("li", {},
     el("a", { href: q.url, rel: "noopener", textContent: q.name }), `. ${q.zweck} Stand ${standText(q.stand)}. Lizenz: `,
     q.lizenz.status === "nur Abgleich" ? q.lizenz.name : el("a", { href: q.lizenz.url, rel: "noopener", textContent: q.lizenz.name }), ".")));
-  $("warnung").hidden = !(quellen.some(q => q.rolle === "Hauptdaten" && zuAlt(q)) || ueberfaellig(werte.pruefenBis));
-  const stand = id => standText(quellen.find(q => q.id === id).stand), a = auswertung;
-  $("abgleichText").append(el("strong", { textContent: "Zwei Quellen. " }),
-    `Die Listen der Wikipedia (${zahl(a.wikipedia)} Einträge, Stand ${stand("wikipedia")}) wurden automatisch mit der Gesamtliste der Initiative Stolpersteine Frankfurt (${zahl(a.liste)} Menschen, Stand ${stand("initiative")}) verglichen, nach Name, Adresse und Geburtsdatum. ${zahl(a.bestaetigt)} Menschen stehen in beiden und erscheinen hier. Bei ${zahl(a.ohneAbweichung)} von ihnen fand der Vergleich keine Abweichung. Es fehlen ${zahl(a.nurWikipedia)} Einträge, die nur die Wikipedia nennt, darunter Stolperschwellen und noch nicht verlegte Steine, und ${zahl(a.nurListe)} Menschen, die nur in der Liste stehen, darunter Säuglinge von Zwangsarbeiterinnen in der Kostheimer Straße 9.`);
+  $("warnung").hidden = !(quellen.some(q => stadt.quellen.includes(q.id) && zuAlt(q)) || ueberfaellig(werte.pruefenBis));
+  const [q1, q2] = stadt.quellen.map(id => quellen.find(q => q.id === id)), a = auswertung;
+  const text = stadt.id === "frankfurt"
+    ? `Die Listen der Wikipedia (${zahl(a.wikipedia)} Einträge, Stand ${standText(q1.stand)}) wurden automatisch mit der Gesamtliste der Initiative Stolpersteine Frankfurt (${zahl(a.liste)} Menschen, Stand ${standText(q2.stand)}) verglichen, nach Name, Adresse und Geburtsdatum. ${zahl(a.bestaetigt)} Menschen stehen in beiden und erscheinen hier. Bei ${zahl(a.ohneAbweichung)} von ihnen fand der Vergleich keine Abweichung. Es fehlen ${zahl(a.nurWikipedia)} Einträge, die nur die Wikipedia nennt, darunter Stolperschwellen und noch nicht verlegte Steine, und ${zahl(a.nurListe)} Menschen, die nur in der Liste stehen, darunter Säuglinge von Zwangsarbeiterinnen in der Kostheimer Straße 9.`
+    : `Verglichen wurden ${zahl(a.erste)} Einträge (${q1.name}, Stand ${standText(q1.stand)}) mit ${zahl(a.zweite)} Einträgen (${q2.name}, Stand ${standText(q2.stand)}), nach Name${a.jahrgangGeprueft ? ", Adresse und Geburtsjahr" : " und Adresse"}. ${zahl(a.bestaetigt)} Menschen stehen in beiden und erscheinen hier, ${zahl(a.ohneAbweichung)} davon ohne Abweichung. ${zahl(a.nurErste)} Einträge stehen nur in der ersten Quelle, ${zahl(a.nurZweite)} nur in der zweiten. Was zum Schicksal dasteht, ist der Wortlaut der Inschrift aus der ersten Quelle. ${a.jahrgangGeprueft ? "Diese Angaben wurden nur in einer Stichprobe mit der zweiten Quelle verglichen." : "Geburtsjahr und Schicksal nennt die zweite Quelle nicht, sie wurden nur in einer Stichprobe geprüft. Steine für Sinti und Roma, die keinen Namen tragen, ließen sich nicht zuordnen und fehlen deshalb."}`;
+  $("abgleichText").replaceChildren(el("strong", { textContent: `Zwei Quellen für ${stadt.name}. ` }), text);
 }
 
-function zeigeZahlen(auswertung, { werte }) {
-  $("anzahl").textContent = zahl(auswertung.bestaetigt);
-  $("tageSumme").textContent = zahl(auswertung.deportierteAnDiesenTagen);
-  const groesster = auswertung.deportationstage[0].anzahl;
-  $("tage").replaceChildren(...[...auswertung.deportationstage].sort((a, b) => a.tag.localeCompare(b.tag)).map(t => {
+function zeigeTage(a) {
+  const d = a.deportationen ?? { mitTag: true, groesste: a.deportationstage };
+  const summe = a.deportierteAnDiesenTagen ?? d.groesste.reduce((n, t) => n + t.anzahl, 0);
+  $("t-tage").textContent = d.mitTag ? `Sechs Tage, ${zahl(summe)} Menschen` : "Wohin die Menschen verschleppt wurden";
+  $("tageText").textContent = (a.deportationen
+    ? d.mitTag ? "Für so viele der Menschen auf dieser Seite nennt die Inschrift einen dieser sechs Tage als Beginn der Deportation." : `Bei ${zahl(d.genannt)} Menschen auf dieser Seite nennt die Inschrift eine Deportation mit Jahr. Das sind die sechs häufigsten ersten Ziele.`
+    : "Für so viele der Menschen auf dieser Seite nennen beide Quellen einen dieser sechs Tage als Datum einer Deportation.") + " Tatsächlich waren es weit mehr: Nicht für alle liegt ein Stolperstein.";
+  const groesster = d.groesste[0].anzahl, sortiert = [...d.groesste].sort((x, y) => x.tag.localeCompare(y.tag) || y.anzahl - x.anzahl);
+  $("tage").replaceChildren(...sortiert.map(t => {
     const balken = el("span", { className: "strich" });
     balken.style.width = `${t.anzahl / groesster * 100}%`;
     return el("li", {}, el("span", {}, el("strong", { textContent: standText(t.tag) }), t.ziel ? ` nach ${t.ziel}` : ""), el("span", { className: "bahn", ariaHidden: "true" }, balken), el("span", { className: "wert", textContent: zahl(t.anzahl) }));
   }));
+}
+
+function zeigeArchiv() {
+  $("schritte").replaceChildren(...stadt.archiv.map(([fett, ...rest]) => el("li", {}, el("strong", { textContent: fett }), " ", ...rest.map(r =>
+    typeof r === "string" ? r.replace(/\{(\w+)\}/g, (_, k) => zahl(werte.werte[k].wert)) : el("a", { href: r[1], rel: "noopener", textContent: r[0] })))));
+}
+
+function zeigeZahlen({ werte }) {
   const gesamt = werte.antraege.wert;
   $("antraege").textContent = zahl(gesamt);
   const teile = [["zuerkannt", "zuerkannt"], ["abgelehnt", "abgelehnt"], ["sonstige", "anders erledigt, etwa zurückgezogen"]];
@@ -197,7 +215,6 @@ function zeigeZahlen(auswertung, { werte }) {
   $("legende").replaceChildren(...teile.map(([k, text]) => el("div", { className: k }, el("dt", { textContent: text }), el("dd", { textContent: `${Math.round(werte[k].wert / gesamt * 100)} %` }))));
   $("haft").textContent = `${werte.haftmonat.wert} DM`;
   $("haftjahr").textContent = `${zahl(werte.haftmonat.wert * 12)} DM`;
-  $("akten").textContent = zahl(werte.akten.wert);
 }
 
 function ausAdresse() {
@@ -207,34 +224,68 @@ function ausAdresse() {
   return !!e;
 }
 
+// Lädt eine Stadt und baut Verzeichnis, Karte und Texte neu auf.
+async function wechsle(neu) {
+  const auswertung = auswertungen.get(neu.id);
+  const [personen, kacheln] = await Promise.all([`daten/${neu.datei}.json`, `karte/kacheln-${neu.id}.json`].map(lade));
+  stadt = neu;
+  schliesse();
+  $("eingabe").value = "";
+  $("eingabe").placeholder = `Straße, ${stadt.teil} oder Name`;
+  for (const k of $("staedte").children) k.setAttribute("aria-pressed", String(k.dataset.stadt === stadt.id));
+  verzeichnis = baueVerzeichnis(personen, auswertung.offeneAdressen, stadt.gleichnamige);
+  zeigeTage(auswertung);
+  zeigeArchiv();
+  zeigeQuellen(auswertung);
+  const mitPunkt = verzeichnis.haeuser.filter(h => h.punkt), ohne = verzeichnis.haeuser.length - mitPunkt.length;
+  $("ohnePunkt").textContent = ohne ? `Für ${zahl(ohne)} von ${zahl(verzeichnis.haeuser.length)} Adressen fehlen Koordinaten.` : "";
+  const svg = $("svg").cloneNode(false);
+  svg.setAttribute("aria-label", `Karte der Adressen in ${stadt.name}. Alle Adressen stehen auch in der Liste.`);
+  $("svg").replaceWith(svg);
+  karte = baueKarte(svg, kacheln, mitPunkt, haus => { zeigeStrasse(verzeichnis.strassen.find(s => s.id === haus.strasse), haus.personen[0]); });
+  $("ganz").textContent = `Ganz ${stadt.name}`;
+  const groesste = [...verzeichnis.strassen].sort((a, b) => b.anzahl - a.anzahl).slice(0, 5);
+  $("einstieg").replaceChildren(...groesste.map(s => knopf(s.name, () => { zeigeStrasse(s); springe(); })));
+}
+
+const gewaehlteStadt = () => STAEDTE.find(s => s.id === new URLSearchParams(location.search).get("stadt")) ?? STAEDTE[0];
+const LADEFEHLER = "Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu.";
+
 try {
-  const [personen, auswertung, quellen, werte, kacheln] = await Promise.all(["daten/personen.json", "daten/auswertung.json", "daten/quellen.json", "daten/werte.json", "karte/kacheln.json"].map(lade));
-  verzeichnis = baueVerzeichnis(personen, auswertung.offeneAdressen);
-  zeigeZahlen(auswertung, werte);
-  zeigeQuellen(quellen, werte, auswertung);
-  const mitPunkt = verzeichnis.haeuser.filter(h => h.punkt);
-  $("ohnePunkt").textContent = `Für ${zahl(verzeichnis.haeuser.length - mitPunkt.length)} von ${zahl(verzeichnis.haeuser.length)} Adressen fehlen Koordinaten.`;
-  karte = baueKarte($("svg"), kacheln, mitPunkt, haus => { zeigeStrasse(verzeichnis.strassen.find(s => s.id === haus.strasse), haus.personen[0]); });
+  [quellen, werte] = await Promise.all(["daten/quellen.json", "daten/werte.json"].map(lade));
+  auswertungen = new Map(await Promise.all(STAEDTE.map(async s => [s.id, await lade(`daten/${s.auswertung}.json`)])));
+  const anzahl = s => auswertungen.get(s.id).bestaetigt;
+  $("anzahl").textContent = zahl(STAEDTE.reduce((n, s) => n + anzahl(s), 0));
+  $("staedte").append(...STAEDTE.map(s => {
+    const k = el("button", { type: "button" }, el("span", { textContent: s.name }), el("small", { textContent: zahl(anzahl(s)) }));
+    k.dataset.stadt = s.id;
+    k.onclick = async () => {
+      try { await wechsle(s); } catch (fehler) { console.error(fehler); return melde("Nicht geladen", LADEFEHLER); }
+      history.replaceState(null, "", location.pathname + (s === STAEDTE[0] ? "" : `?stadt=${s.id}`));
+      zeigeStart();
+    };
+    return k;
+  }));
+  zeigeZahlen(werte);
+  await wechsle(gewaehlteStadt());
   $("gross").onclick = () => karte.zoome(0.5);
   $("klein").onclick = () => karte.zoome(2);
   $("ganz").onclick = () => karte.ganz();
-  const groesste = [...verzeichnis.strassen].sort((a, b) => b.anzahl - a.anzahl).slice(0, 5);
-  $("einstieg").append(...groesste.map(s => knopf(s.name, () => { zeigeStrasse(s); springe(); })));
   bediene();
   window.addEventListener("hashchange", ausAdresse);
   if (!ausAdresse()) zeigeStart();
   document.documentElement.dataset.bereit = "1";
 } catch (fehler) {
   console.error(fehler);
-  $("ergebnis").replaceChildren(el("p", { textContent: "Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu." }));
+  $("ergebnis").replaceChildren(el("p", { textContent: LADEFEHLER }));
 }
 
 function zeigeStart() {
   const teile = [...verzeichnis.stadtteile].sort((a, b) => b.anzahl - a.anzahl);
   $("ergebnis").replaceChildren(
-    el("h2", { textContent: "Oder nach Stadtteil", tabIndex: -1 }),
+    el("h2", { textContent: `Oder nach ${stadt.teil}`, tabIndex: -1 }),
     el("ul", { className: "karte strassen" }, ...teile.slice(0, 8).map(t => el("li", {}, knopf(t.name, () => { zeigeStadtteil(t); springe(); }), el("span", { textContent: zahl(t.anzahl) })))),
-    el("p", { className: "hinweis", textContent: `Dazu ${teile.length - 8} weitere Stadtteile, zu finden über die Suche.` }));
+    teile.length > 8 ? el("p", { className: "hinweis", textContent: `Dazu ${teile.length - 8} weitere ${stadt.teile}, zu finden über die Suche.` }) : "");
 }
 
 // In einem iframe meldet die Seite nur ihre Höhe.

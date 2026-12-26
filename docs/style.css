@@ -23,6 +23,14 @@ button{font:inherit;color:var(--blau);background:var(--karte);border:0;border-ra
 .warnung{color:var(--rot);font-weight:600}
 [hidden]{display:none!important}
 
+.staedte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:24px;padding:4px;background:var(--feld);border-radius:14px}
+.staedte button{background:none;color:var(--text);padding:6px 4px;line-height:1.25;border-radius:10px}
+.staedte button span{display:block;font-weight:600}
+.staedte button small{color:var(--grau);font-size:13px;font-variant-numeric:tabular-nums}
+.staedte button[aria-pressed=true]{background:var(--karte);box-shadow:0 1px 4px rgb(0 0 0/.18)}
+@media (max-width:359px){.staedte{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:820px){.staedte{max-width:640px}}
+
 #form{margin-top:24px}
 #form label{display:block;font-weight:600;margin-bottom:8px}
 .suchzeile{display:flex;flex-wrap:wrap;gap:8px}

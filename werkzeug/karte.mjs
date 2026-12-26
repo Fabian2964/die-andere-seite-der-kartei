@@ -1,15 +1,16 @@
 // Legt die Kartenkacheln (TopPlusOpen, © BKG, dl-de/by-2-0) unter docs/karte/ ab, damit die Seite nichts von außen lädt.
-// Einmalig von Hand aufrufen, wenn neue Gegenden dazukommen: node werkzeug/karte.mjs
+// Von Hand aufrufen, wenn neue Gegenden dazukommen: node werkzeug/karte.mjs berlin
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { kachel } from "../docs/geo.js";
 import { hole } from "./holen.mjs";
 
 const ziel = fileURLToPath(new URL("../docs/karte/", import.meta.url));
-const personen = JSON.parse(readFileSync(new URL("../docs/daten/personen.json", import.meta.url), "utf8"));
+const stadt = process.argv[2] ?? "frankfurt";
+const personen = JSON.parse(readFileSync(new URL(`../docs/daten/${stadt === "frankfurt" ? "personen" : stadt}.json`, import.meta.url), "utf8"));
 const punkte = personen.filter(p => p.p).map(p => p.p);
 const liste = new Set();
-for (const [z, rand] of [[12, 1.6], [15, 0.55]]) for (const p of punkte) {
+for (const [z, rand] of [[12, 1.6], [15, stadt === "frankfurt" ? 0.55 : 0.3]]) for (const p of punkte) {
   const [x, y] = kachel(p, z);
   for (let i = Math.floor(x - rand); i <= Math.floor(x + rand); i++)
     for (let j = Math.floor(y - rand); j <= Math.floor(y + rand); j++) liste.add(`${z}/${i}/${j}`);
@@ -24,4 +25,4 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     writeFileSync(`${ziel}${z}-${x}-${y}.png`, Buffer.from(await antwort.arrayBuffer()));
   }
 }));
-writeFileSync(`${ziel}kacheln.json`, JSON.stringify([...liste].sort()) + "\n");
+writeFileSync(`${ziel}kacheln-${stadt}.json`, JSON.stringify([...liste].sort()) + "\n");

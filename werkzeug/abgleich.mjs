@@ -14,18 +14,21 @@ function vergleicheGeburt(a, b) {
   return a.slice(0, 4) === b.slice(0, 4) ? "jahr" : "anders";
 }
 
-export function gleicheAb(wiki, liste) {
+// nurJahrgang: Die zweite Liste kennt nur Namen, Adresse und höchstens das Geburtsjahr.
+export function gleicheAb(wiki, liste, { nurJahrgang = false } = {}) {
   const L = liste.map(p => ({ ...p, teile: namensteile(p.name), nachname: namensteile(p.name.split(",")[0]), ort: anschrift(p.adresse), geb: daten(p.geboren)[0] ?? /\d{4}/.exec(p.geboren)?.[0] ?? null }));
   const W = wiki.map(w => ({ ...w, teile: namensteile(w.name), ort: anschrift(w.adresse), geb: geburt(w.zeilen) }));
-  const paare = [];
-  W.forEach((w, i) => L.forEach((p, j) => {
+  const paare = [], jeTeil = new Map();
+  L.forEach((p, j) => p.teile.forEach(t => jeTeil.has(t) ? jeTeil.get(t).push(j) : jeTeil.set(t, [j])));
+  W.forEach((w, i) => [...new Set([...w.teile].flatMap(t => jeTeil.get(t) ?? []))].sort((a, b) => a - b).forEach(j => {
+    const p = L[j];
     const gemeinsam = [...w.teile].filter(t => p.teile.has(t)).length;
     if (!gemeinsam) return;
     const strasse = w.ort.strasse === p.ort.strasse, haus = strasse && w.ort.nummer === p.ort.nummer;
     const geb = vergleicheGeburt(w.geb, p.geb);
     const nachname = [...p.nachname].some(t => w.teile.has(t));
     const vollerName = gemeinsam >= 2 && nachname;
-    if (!((vollerName && (strasse || geb === "gleich")) || (strasse && geb === "gleich"))) return;
+    if (!((vollerName && (strasse || geb === "gleich")) || (strasse && geb === "gleich") || (nurJahrgang && nachname && haus && geb === "jahr"))) return;
     const punkte = 4 * Math.min(gemeinsam, 3) + { gleich: 5, jahr: 2, offen: 0, anders: -4 }[geb] + (haus ? 3 : strasse ? 1 : 0);
     paare.push({ i, j, punkte, geb, haus, strasse, vollerName });
   }));
@@ -42,7 +45,8 @@ export function gleicheAb(wiki, liste) {
     if (!p.haus) abweichung.push("adresse");
     const todZeilen = w.zeilen.filter(z => TOD.test(z)), todListe = daten(l.tod)[0];
     const todWiki = todZeilen.flatMap(daten).filter(d => d !== w.geb);
-    if (todListe && todWiki.length && !todWiki.includes(todListe)) abweichung.push("tod");
+    if (nurJahrgang) { /* kein Vergleich möglich */ }
+    else if (todListe && todWiki.length && !todWiki.includes(todListe)) abweichung.push("tod");
     else if (starb(l) && !todZeilen.length) abweichung.push("todfehlt");
     else if (!starb(l) && todWiki.some(d => d < "1945-05-09")) abweichung.push("todnurwiki");
     const inListe = new Set(daten(l.schicksal));

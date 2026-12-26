@@ -27,20 +27,44 @@ const gruppiere = (liste, schluessel) => {
   return gruppen;
 };
 
-export function baueVerzeichnis(personen, offen = {}) {
+// Teilt Bewohner gleichnamiger Straßen nach Lage: Was weiter als 1,5 Kilometer auseinanderliegt, gehört nicht zusammen.
+function trenne(leute) {
+  const gruppen = [];
+  for (const p of leute.filter(p => p.p)) {
+    const nah = gruppen.filter(g => g.some(q => meter(p.p, q.p) < 1500));
+    const neu = [p, ...nah.flat()];
+    for (const g of nah) gruppen.splice(gruppen.indexOf(g), 1);
+    gruppen.push(neu);
+  }
+  if (gruppen.length < 2) return [leute];
+  for (const p of leute.filter(p => !p.p)) (gruppen.find(g => g.some(q => q.s === p.s)) ?? gruppen[0]).push(p);
+  const platz = new Map(leute.map((p, i) => [p, i]));
+  return gruppen.map(g => g.sort((a, b) => platz.get(a) - platz.get(b))).sort((a, b) => platz.get(a[0]) - platz.get(b[0]));
+}
+
+const namensteile = new WeakMap();
+const teileVon = p => { if (!namensteile.has(p)) namensteile.set(p, falte(p.n).split(/\s+/)); return namensteile.get(p); };
+
+export function baueVerzeichnis(personen, offen = {}, gleichnamige = false) {
   const offeneJeStrasse = new Map();
   for (const [adresse, anzahl] of Object.entries(offen)) {
     const k = anschrift(adresse).strasse;
     offeneJeStrasse.set(k, (offeneJeStrasse.get(k) ?? 0) + anzahl);
   }
-  const strassen = [...gruppiere(personen, p => anschrift(p.a).strasse)].map(([id, leute]) => ({
-    id,
-    name: haeufigste(leute.map(p => anschrift(p.a).name)),
+  const strassen = [...gruppiere(personen, p => anschrift(p.a).strasse)].flatMap(([id, leute]) => {
+    // In Berlin gibt es viele Straßennamen mehrfach. Was weit auseinanderliegt, ist nicht dieselbe Straße.
+    const orte = gleichnamige ? trenne(leute) : [leute], name = haeufigste(leute.map(p => anschrift(p.a).name));
+    return orte.map(gruppe => {
+      const teil = haeufigste(gruppe.map(p => p.s));
+      return orte.length === 1 ? { id, name, leute } : { id: `${id}-${eng(teil)}${orte.filter(g => g !== gruppe && haeufigste(g.map(p => p.s)) === teil).length ? orte.indexOf(gruppe) : ""}`, name: `${name} (${teil})`, grund: id, leute: gruppe };
+    });
+  }).map(({ id, name, grund = id, leute }) => ({
+    id, name,
     stadtteile: [...new Set(leute.map(p => p.s))].sort((a, b) => a.localeCompare(b, "de")),
     anzahl: leute.length,
-    offen: offeneJeStrasse.get(id) ?? 0,
+    offen: offeneJeStrasse.get(grund) ?? 0,
     haeuser: [...gruppiere(leute, p => eng(langeStrasse(p.a)))].map(([haus, bewohner]) => ({
-      id: haus, adresse: bewohner[0].a, strasse: id, punkt: bewohner.find(p => p.p)?.p ?? null, personen: bewohner,
+      id: `${id}/${haus}`, adresse: bewohner[0].a, strasse: id, punkt: bewohner.find(p => p.p)?.p ?? null, personen: bewohner,
     })).sort((a, b) => a.adresse.localeCompare(b.adresse, "de", { numeric: true })),
   })).sort((a, b) => a.name.localeCompare(b.name, "de"));
   const stadtteile = [...new Set(personen.map(p => p.s))].sort((a, b) => a.localeCompare(b, "de"))
@@ -58,7 +82,7 @@ export function vorschlaege({ strassen, stadtteile, personen }, eingabe, hoechst
   const orte = [...finde(stadtteile, "stadtteil", s => s.name), ...finde(strassen, "strasse", s => s.name)].sort((a, b) => a.r - b.r);
   const worte = falte(roh).split(/\s+/).filter(Boolean);
   const namen = personen.filter(p => {
-    const teile = falte(p.n).split(/\s+/);
+    const teile = teileVon(p);
     return worte.every(w => teile.some(t => t.startsWith(w)));
   }).map(e => ({ art: "person", e, r: 1 }));
   const platz = namen.length ? Math.max(hoechstens - Math.min(namen.length, 3), hoechstens - 3) : hoechstens;

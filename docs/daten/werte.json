@@ -7,6 +7,8 @@
   "abgelehnt": { "wert": 1246571, "einheit": "Anträge", "quellen": ["bmf"] },
   "sonstige": { "wert": 1123425, "einheit": "Anträge, etwa zurückgenommen", "quellen": ["bmf"] },
   "haftmonat": { "wert": 150, "einheit": "DM je vollem Monat Freiheitsentziehung", "quellen": ["beg"] },
-  "akten": { "wert": 100000, "einheit": "Entschädigungsakten in Abteilung 518, knapp", "quellen": ["archiv"] }
+  "akten": { "wert": 100000, "einheit": "Entschädigungsakten in Abteilung 518, knapp", "quellen": ["archiv"] },
+  "aktenBerlin": { "wert": 280000, "einheit": "Entschädigungsakten aus der Berliner Entschädigungsbehörde, bis zu", "quellen": ["archiv-berlin"] },
+  "aktenHamburg": { "wert": 59000, "einheit": "Einzelfallakten im Bestand 351-11, rund", "quellen": ["archiv-hamburg"] }
  }
 }

@@ -85,5 +85,27 @@ test("zeigt Adressen in der Nähe", async ({ page, context, browserName }) => {
   await expect(page.locator(".haus").first()).toBeVisible();
   await context.setGeolocation({ latitude: 52.52, longitude: 13.4 });
   await page.getByRole("button", { name: "In meiner Nähe" }).click();
-  await expect(page.locator("#ergebnis")).toContainText("nur Frankfurt am Main");
+  await expect(page.locator("#ergebnis")).toContainText("In Ihrer Nähe");
+  await expect(page.getByRole("button", { name: /^Berlin/ })).toHaveAttribute("aria-pressed", "true");
+  await context.setGeolocation({ latitude: 48.14, longitude: 11.58 });
+  await page.getByRole("button", { name: "In meiner Nähe" }).click();
+  await expect(page.locator("#ergebnis")).toContainText("umfasst Frankfurt, Berlin, Hamburg und Köln");
 });
+
+for (const [stadt, strasse, archiv] of [["Berlin", "Helmstedter Straße", "Landesarchiv Berlin"], ["Hamburg", "Bornstraße", "Staatsarchiv Hamburg"], ["Köln", "Görresstraße", "Duisburg"]]) {
+  test(`wechselt nach ${stadt}`, async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("group", { name: "Stadt wählen" }).getByRole("button", { name: stadt }).click();
+    await expect(page.locator("#ganz")).toHaveText(`Ganz ${stadt}`);
+    await expect(page.locator("#schritte")).toContainText(archiv);
+    await expect(page.locator("#schritte")).not.toContainText("{");
+    await page.getByRole("combobox").fill(strasse);
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#ergebnis h2")).toContainText(strasse);
+    await expect(page.locator(".person").first()).toBeVisible();
+    await page.reload();
+    await expect(page.locator("#ergebnis h2")).toContainText(strasse);
+    const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+    expect(violations.map(v => v.id)).toEqual([]);
+  });
+}

@@ -3,6 +3,7 @@ name: Daten aktualisieren
 on:
   schedule:
     - cron: "23 5 * * *"
+    - cron: "41 1 2 * *" # Berlin, Hamburg und Köln einmal im Monat
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,7 +13,7 @@ jobs:
   daten:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -23,12 +24,18 @@ jobs:
           python-version: "3.13"
       - run: pip install pdfplumber==0.11.11
       - run: node werkzeug/laden.mjs
+      - if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 1 2 * *'
+        run: |
+          node werkzeug/staedte.mjs berlin & a=$!
+          node werkzeug/staedte.mjs koeln && node werkzeug/staedte.mjs hamburg
+          wait $a
+          node werkzeug/karte.mjs berlin && node werkzeug/karte.mjs hamburg && node werkzeug/karte.mjs koeln
       - run: npm test
       - run: npm run pruefen
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/daten
+          git add docs/daten docs/karte
           if git diff --cached --quiet; then
             # GitHub schaltet Zeitpläne nach 60 Tagen ohne Änderung ab.
             alter=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))

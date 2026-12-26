@@ -110,5 +110,149 @@
   "abgerufen": "2026-12-25",
   "rhythmus": "unregelmäßig",
   "hoechstalterMonate": 24
+ },
+ {
+  "id": "wikidata-berlin",
+  "name": "Wikidata: Stolpersteine in Berlin",
+  "url": "https://www.wikidata.org/wiki/Q64",
+  "rolle": "Hauptdaten",
+  "zweck": "Namen, Adressen, Koordinaten und Wortlaut der Inschriften.",
+  "lizenz": {
+   "name": "CC0 1.0, gemeinfrei",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.de",
+   "status": "frei"
+  },
+  "stand": "2026-12-26",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "wikidata-hamburg",
+  "name": "Wikidata: Stolpersteine in Hamburg",
+  "url": "https://www.wikidata.org/wiki/Q1055",
+  "rolle": "Hauptdaten",
+  "zweck": "Namen, Adressen, Koordinaten und Wortlaut der Inschriften.",
+  "lizenz": {
+   "name": "CC0 1.0, gemeinfrei",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.de",
+   "status": "frei"
+  },
+  "stand": "2026-12-26",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "berlin",
+  "name": "Koordinierungsstelle Stolpersteine Berlin",
+  "url": "https://www.stolpersteine-berlin.de/de/stolpersteine-finden",
+  "rolle": "Hauptdaten",
+  "zweck": "Zweite Quelle für den Abgleich nach Name, Adresse und Geburtsjahr. Die Liste selbst wird hier nicht veröffentlicht, nur Ortsangabe, Link und einzelne abweichende Angaben sind genannt.",
+  "lizenz": {
+   "name": "keine Angabe, nur Abgleich",
+   "url": "https://www.stolpersteine-berlin.de/de/impressum",
+   "status": "nur Abgleich"
+  },
+  "stand": "2026-12-26",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "hamburg",
+  "name": "Stolpersteine Hamburg, Datenbank der Biografien",
+  "url": "https://stolpersteine-hamburg.de/suchergebnisse",
+  "rolle": "Hauptdaten",
+  "zweck": "Zweite Quelle für den Abgleich nach Name, Adresse und Geburtsjahr. Die Liste selbst wird hier nicht veröffentlicht, nur Ortsangabe, Link und einzelne abweichende Angaben sind genannt.",
+  "lizenz": {
+   "name": "keine Angabe, nur Abgleich",
+   "url": "https://stolpersteine-hamburg.de/impressum",
+   "status": "nur Abgleich"
+  },
+  "stand": "2026-12-26",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "wikipedia-koeln",
+  "name": "Wikipedia: Listen der Stolpersteine in Köln",
+  "url": "https://de.wikipedia.org/wiki/Liste_der_Stolpersteine_in_K%C3%B6ln",
+  "rolle": "Hauptdaten",
+  "zweck": "Namen, Adressen, Koordinaten und Wortlaut der Inschriften. Die aufbereiteten Daten dieser Seite stehen unter derselben Lizenz.",
+  "lizenz": {
+   "name": "CC BY-SA 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/deed.de",
+   "status": "frei"
+  },
+  "stand": "2026-12-21",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "koeln",
+  "name": "Stadt Köln, NS-Dokumentationszentrum: Stolpersteine",
+  "url": "https://www.offenedaten-koeln.de/dataset/stolpersteine-k%C3%B6ln",
+  "rolle": "Hauptdaten",
+  "zweck": "Zweite Quelle für den Abgleich nach Name und Adresse, dazu der Link zur Person.",
+  "lizenz": {
+   "name": "Datenlizenz Deutschland Zero 2.0",
+   "url": "https://www.govdata.de/dl-de/zero-2-0",
+   "status": "frei"
+  },
+  "stand": "2026-12-26",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "archiv-berlin",
+  "name": "Senatsverwaltung für Kultur Berlin: Übernahme der Entschädigungsakten durch das Landesarchiv",
+  "url": "https://www.berlin.de/sen/kultgz/aktuelles/pressemitteilungen/2026/pressemitteilung.1643460.php",
+  "rolle": "Ergänzung",
+  "zweck": "Umfang und Zugang der Entschädigungsakten in Berlin",
+  "lizenz": {
+   "name": "Fakten mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2026-02-16",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "einmalig",
+  "hoechstalterMonate": 120
+ },
+ {
+  "id": "archiv-hamburg",
+  "name": "Staatsarchiv Hamburg, Archivjournal 1/2019: Amt für Wiedergutmachung, Bestand 351-11",
+  "url": "https://epub.sub.uni-hamburg.de/epub/volltexte/2019/90771/pdf/archivjournal_19_01.pdf",
+  "rolle": "Ergänzung",
+  "zweck": "Umfang und Zugang der Entschädigungsakten in Hamburg",
+  "lizenz": {
+   "name": "Fakten mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2019",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "einmalig",
+  "hoechstalterMonate": 120
+ },
+ {
+  "id": "archiv-koeln",
+  "name": "Archivgesetz Nordrhein-Westfalen, § 7",
+  "url": "https://lexmea.de/de/gesetz/archivg-nrw/7",
+  "rolle": "Ergänzung",
+  "zweck": "Schutzfristen für personenbezogene Akten",
+  "lizenz": {
+   "name": "Fakten mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-26",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 120
  }
 ]

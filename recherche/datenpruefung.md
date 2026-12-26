@@ -1,4 +1,4 @@
-# Datenprüfung (Stand 25. Dezember 2026)
+# Datenprüfung (Stand 26. Dezember 2026)
 
 ## Neueste Fassung
 
@@ -40,3 +40,23 @@ Verglichen mit der nach Namen sortierten Ausgabe der Liste, die beim Bau nicht v
 - Vier weitere Stadtbiografien (Hohenemser, Lennig, Pappenheimer, Roos) ließen sich nicht abrufen.
 - Für die Gesamtliste der Initiative ist keine Lizenz angegeben. Sie dient nur dem Abgleich, veröffentlicht werden einzelne abweichende Angaben. Vor redaktioneller Nutzung bei der Initiative nachfragen.
 - Ob zu einem Menschen eine Entschädigungsakte existiert, ist nicht geprüft. Die Seite behauptet es auch nicht.
+
+## Berlin, Hamburg und Köln
+
+| Stadt | Erste Quelle (angezeigt) | Zweite Quelle (Abgleich) | In beiden | Ohne Abweichung |
+|---|---|---|---|---|
+| Berlin | Wikidata, 10.199 Einträge | Stolpersteine Berlin, 11.240 | 9.991 | 9.685 |
+| Hamburg | Wikidata, 7.684 Einträge | Stolpersteine Hamburg, 7.627 | 7.338 | 7.028 |
+| Köln | Wikipedia, 3.090 Einträge | Stadt Köln, 2.954 | 2.689 | 2.583 |
+
+Alle Quellen am 25.12.2026 abgerufen. Verglichen sind Name und Adresse, in Berlin und Hamburg auch das Geburtsjahr (9.903 und 7.309 Menschen, bei den übrigen fehlt es). Abweichungen stehen bei der Person: Berlin Geburtsjahr 216, Adresse 60, Name 31; Hamburg Adresse 194, Geburtsjahr 69, Name 48; Köln Adresse 106.
+
+### Stichprobe zum Schicksal
+
+Das Schicksal stammt aus dem Wortlaut der Inschrift und wurde nicht für alle geprüft.
+
+- **Berlin:** 60 zufällige Menschen, alle Tage, Jahre und Orte mit der Personenseite von Stolpersteine Berlin verglichen. 56 stimmen, 4 weichen ab: Else Rosenthal (Deportation 6.9. statt 5.9.1942), Arthur Zadek (Tod 1.9. statt 1.3.1943), Martha Pinner (Tod 5.6.1943 statt 5.6.1942), Albert Byck (dort kein Deportationstag). Welche Angabe stimmt, ist offen.
+- **Hamburg:** 60 zufällige Menschen, 59 stimmen. Bei Genovefa Klesczynska nennt die zweite Quelle ein anderes Geburtsdatum.
+- **Köln:** Die Personenseiten der Stadt waren nicht erreichbar, die Links im Datensatz laufen ins Leere. Ersatzweise mit Wikidata verglichen: 53 gemeinsame Namen, bei 46 stimmen alle Jahreszahlen, 6 sind nur verschieden ausführlich, ein Fall betrifft einen anderen Menschen gleichen Namens.
+
+Hochgerechnet heißt das: In Berlin kann etwa jede fünfzehnte Person ein Datum haben, das die zweite Quelle anders nennt. Die Methodik der Seite sagt, dass das Schicksal nur in Stichproben geprüft ist.

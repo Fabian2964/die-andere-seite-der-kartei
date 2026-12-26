@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Wer wurde in Ihrer Straße verfolgt? 2.357 Frankfurter Schicksale aus der NS-Zeit, in zwei Quellen abgeglichen.">
+<meta name="description" content="Wer wurde in Ihrer Straße verfolgt? Mehr als 22.000 Schicksale aus Frankfurt, Berlin, Hamburg und Köln, in je zwei Quellen abgeglichen.">
 <title>Die andere Seite der Kartei: Verfolgte in Ihrer Straße</title>
 <link rel="icon" href="symbol.svg">
 <link rel="stylesheet" href="style.css">
@@ -14,9 +14,11 @@
 <main>
 <header>
   <h1>Die andere Seite der Kartei</h1>
-  <p class="vorspann">Die NSDAP-Mitgliederkartei zeigt, wer dabei war. Hier sehen Sie, wer verfolgt wurde: <span id="anzahl">2.357</span> Menschen aus Frankfurt, Straße für Straße.</p>
+  <p class="vorspann">Die NSDAP-Mitgliederkartei zeigt, wer dabei war. Hier sehen Sie, wer verfolgt wurde: <span id="anzahl">mehr als 22.000</span> Menschen aus vier Städten, Straße für Straße.</p>
 </header>
 <p id="warnung" class="karte warnung" role="status" hidden>Diese Daten sind älter als vorgesehen. Bitte prüfen Sie Angaben bei den verlinkten Quellen.</p>
+
+<div id="staedte" class="staedte" role="group" aria-label="Stadt wählen"></div>
 
 <form id="form" role="search" autocomplete="off">
   <label for="eingabe">Wer wohnte in Ihrer Straße?</label>
@@ -35,8 +37,8 @@
 <section class="kartenspalte" aria-label="Karte">
   <figure>
     <div id="karte">
-      <svg id="svg" role="img" aria-label="Karte der Adressen in Frankfurt. Alle Adressen stehen auch in der Liste."></svg>
-      <div class="zoom"><button id="gross" type="button" aria-label="Karte vergrößern">+</button><button id="klein" type="button" aria-label="Karte verkleinern">−</button><button id="ganz" type="button">Ganz Frankfurt</button></div>
+      <svg id="svg" role="img" aria-label="Karte der Adressen. Alle Adressen stehen auch in der Liste."></svg>
+      <div class="zoom"><button id="gross" type="button" aria-label="Karte vergrößern">+</button><button id="klein" type="button" aria-label="Karte verkleinern">−</button><button id="ganz" type="button">Ganze Stadt</button></div>
     </div>
     <figcaption class="hinweis">Jeder Punkt ist eine Adresse. <span id="ohnePunkt"></span> Karte: © BKG 2026, dl-de/by-2-0</figcaption>
   </figure>
@@ -44,8 +46,8 @@
 </div>
 
 <section aria-labelledby="t-tage">
-  <h2 id="t-tage">Sechs Tage, <span id="tageSumme"></span> Menschen</h2>
-  <p>Für so viele der Menschen auf dieser Seite nennen beide Quellen einen dieser sechs Tage als Datum einer Deportation. Tatsächlich waren es weit mehr: Nicht für alle liegt ein Stolperstein.</p>
+  <h2 id="t-tage">Deportationen</h2>
+  <p id="tageText"></p>
   <ol id="tage" class="karte balken"></ol>
 </section>
 
@@ -67,17 +69,12 @@
 <section aria-labelledby="akte">
   <h2 id="akte">So finden Sie eine Entschädigungsakte</h2>
   <p>Die Akten belegen Haftzeiten, verlorenes Eigentum und die Folgen von Folter. Ob es zu einer bestimmten Person eine Akte gibt, zeigt erst die Suche im Archiv.</p>
-  <ol class="karte schritte">
-    <li><strong>Name und Geburtsdatum notieren.</strong> Bei Menschen, die noch leben könnten, zeigt diese Seite nur das Geburtsjahr.</li>
-    <li><strong>In Wiesbaden suchen.</strong> Das Hessische Hauptstaatsarchiv verwahrt knapp <span id="akten"></span> Entschädigungsakten aus ganz Hessen. <a href="https://arcinsys.hessen.de/arcinsys/list.action?nodeid=g81576&amp;page=1&amp;sorting=41&amp;reload=true" rel="noopener">Abteilung 518 im Archivsystem Arcinsys</a></li>
-    <li><strong>Nichts gefunden?</strong> Der Antrag kann auch in einem anderen Bundesland gestellt worden sein. Das klärt die <a href="https://landesarchiv.hessen.de/sites/landesarchiv.hessen.de/files/2022-12/hla_handreichung_fuer_genealogen.pdf" rel="noopener">Bundeszentralkartei in Düsseldorf</a>. Bundesweit hilft das <a href="https://www.archivportal-d.de/themenportale/wiedergutmachung" rel="noopener">Themenportal Wiedergutmachung</a>.</li>
-    <li><strong>Akte einsehen.</strong> Personenbezogene Akten sind in Hessen bis zehn Jahre nach dem Tod geschützt. Eine Verkürzung <a href="https://landesarchiv.hessen.de/nutzen-forschen/schutzfristen" rel="noopener">lässt sich beantragen</a>.</li>
-  </ol>
+  <ol id="schritte" class="karte schritte"></ol>
 </section>
 
 <details class="methodik">
   <summary>Methodik, Quellen und Grenzen</summary>
-  <p><strong>Wer hier steht.</strong> Menschen, für die in Frankfurt ein Stolperstein liegt. Der Stein liegt meist vor der letzten frei gewählten Wohnung. Das ist nur ein Teil der Verfolgten: Steht in Ihrer Straße niemand, heißt das nicht, dass dort niemand verfolgt wurde.</p>
+  <p><strong>Wer hier steht.</strong> Menschen, für die in Frankfurt, Berlin, Hamburg oder Köln ein Stolperstein liegt. Der Stein liegt meist vor der letzten frei gewählten Wohnung. Das ist nur ein Teil der Verfolgten: Steht in Ihrer Straße niemand, heißt das nicht, dass dort niemand verfolgt wurde.</p>
   <p id="abgleichText"></p>
   <p><strong>Abweichungen.</strong> Nennen die Quellen einen anderen Namen, Geburtstag, Todestag oder eine andere Hausnummer, steht das bei der Person. Welche Angabe stimmt, entscheidet diese Seite nicht. Einzelne Fehler können in beiden Quellen gleich sein. Straßen können heute anders heißen oder anders nummeriert sein.</p>
   <p><strong>Schutz.</strong> Bei Menschen, die noch leben könnten, steht nur das Geburtsjahr. Ihre Eingaben und Ihr Standort bleiben auf Ihrem Gerät.</p>
