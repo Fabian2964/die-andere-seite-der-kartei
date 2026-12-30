@@ -1,0 +1,51 @@
+{
+ "erste": 853,
+ "zweite": 853,
+ "bestaetigt": 849,
+ "ohneAbweichung": 836,
+ "tot": 792,
+ "nurErste": 4,
+ "nurZweite": 4,
+ "jahrgangGeprueft": 834,
+ "deportationen": {
+  "genannt": 549,
+  "mitTag": false,
+  "groesste": [
+   {
+    "tag": "1941",
+    "anzahl": 376,
+    "ziel": "Minsk"
+   },
+   {
+    "tag": "1942",
+    "anzahl": 92,
+    "ziel": "Theresienstadt"
+   },
+   {
+    "tag": "1942",
+    "anzahl": 27,
+    "ziel": "Auschwitz"
+   },
+   {
+    "tag": "1943",
+    "anzahl": 16,
+    "ziel": "Auschwitz"
+   },
+   {
+    "tag": "1943",
+    "anzahl": 10,
+    "ziel": "Sobibor"
+   },
+   {
+    "tag": "1944",
+    "anzahl": 8,
+    "ziel": "Auschwitz"
+   }
+  ]
+ },
+ "offeneAdressen": {
+  "Altenwall 3": 1,
+  "Rembertiring 51/Durchgang zu Am Staatsarchiv": 1,
+  "Breitenweg 59 (in Höhe von)": 1
+ }
+}

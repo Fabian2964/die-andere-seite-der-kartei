@@ -125,10 +125,10 @@ test("zeigt Adressen in der Nähe", async ({ page, context, browserName }) => {
   await expect(page.getByRole("button", { name: "Berlin", exact: true })).toHaveAttribute("aria-pressed", "true");
   await context.setGeolocation({ latitude: 48.14, longitude: 11.58 });
   await page.getByRole("button", { name: "In meiner Nähe" }).click();
-  await expect(page.locator("#ergebnis")).toContainText("umfasst Frankfurt, Berlin, Hamburg und Köln");
+  await expect(page.locator("#ergebnis")).toContainText("umfasst Frankfurt, Berlin, Hamburg, Köln und Bremen");
 });
 
-for (const [stadt, strasse, archiv] of [["Berlin", "Helmstedter Straße", "Landesarchiv Berlin"], ["Hamburg", "Bornstraße", "Staatsarchiv Hamburg"], ["Köln", "Görresstraße", "Duisburg"]]) {
+for (const [stadt, strasse, archiv] of [["Berlin", "Helmstedter Straße", "Landesarchiv Berlin"], ["Hamburg", "Bornstraße", "Staatsarchiv Hamburg"], ["Köln", "Görresstraße", "Duisburg"], ["Bremen", "Charlottenstraße", "Staatsarchiv Bremen"]]) {
   test(`wechselt nach ${stadt}`, async ({ page }) => {
     await page.goto("/");
     await page.getByRole("group", { name: "Stadt wählen" }).getByRole("button", { name: stadt }).click();

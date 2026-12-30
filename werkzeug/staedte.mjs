@@ -1,5 +1,5 @@
-// Lädt Berlin, Hamburg und Köln, gleicht je zwei Quellen ab und schreibt docs/daten/<stadt>.json.
-// Läuft monatlich in GitHub Actions. Aufruf: node werkzeug/staedte.mjs [berlin|hamburg|koeln ...]
+// Lädt Berlin, Hamburg, Köln und Bremen, gleicht je zwei Quellen ab und schreibt docs/daten/<stadt>.json.
+// Läuft monatlich in GitHub Actions. Aufruf: node werkzeug/staedte.mjs [berlin|hamburg|koeln|bremen ...]
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { langeStrasse } from "../docs/suche.js";
@@ -7,7 +7,7 @@ import { STAEDTE } from "../docs/staedte.js";
 import { gleicheAb } from "./abgleich.mjs";
 import { hole, speichere } from "./holen.mjs";
 import { deportation, liesInschrift } from "./inschrift.mjs";
-import { liesBerlin, liesHamburg, liesKoeln, liesKoelnListe } from "./listen.mjs";
+import { liesBerlin, liesBremen, liesHamburg, liesKoeln, liesKoelnListe } from "./listen.mjs";
 
 const pfad = p => fileURLToPath(new URL(p, import.meta.url));
 const ordner = pfad("../docs/daten/"), cache = pfad("../.cache/");
@@ -26,26 +26,26 @@ async function gemerkt(datei, lade) {
 }
 const text = async (url, kopf = KOPF) => (await hole(url, kopf)).text();
 
-async function wikidata(stadt, gebiet) {
+async function wikidata(stadt, gebiet, mitStadtteil = false) {
   const frage = bedingung => gemerkt(`${stadt}/wikidata-${bedingung.name}.json`, async () => {
     await warte(1500);
     return text("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(`SELECT ?s ?x WHERE { ?s wdt:P31 wd:Q26703203; wdt:P131 ?b. ?b wdt:P131* wd:${gebiet}. ${bedingung.muster} }`));
   });
-  const felder = [["inschrift", "?s wdt:P1684 ?x."], ["adresse", "?s wdt:P6375 ?x."], ["punkt", "?s wdt:P625 ?x."], ["name", "?s rdfs:label ?x. FILTER(LANG(?x) = \"de\")"]];
+  const felder = [["inschrift", "?s wdt:P1684 ?x."], ["adresse", "?s wdt:P6375 ?x."], ["punkt", "?s wdt:P625 ?x."], ["name", "?s rdfs:label ?x. FILTER(LANG(?x) = \"de\")"], ...(mitStadtteil ? [["stadtteil", "?b rdfs:label ?x. FILTER(LANG(?x) = \"de\")"]] : [])];
   const steine = new Map();
   for (const [name, muster] of felder)
     for (const { s, x } of JSON.parse(await frage({ name, muster })).results.bindings) {
-      if (!steine.has(s.value)) steine.set(s.value, { inschrift: new Set(), adresse: new Set(), punkt: new Set(), name: new Set() });
+      if (!steine.has(s.value)) steine.set(s.value, { inschrift: new Set(), adresse: new Set(), punkt: new Set(), name: new Set(), stadtteil: new Set() });
       steine.get(s.value)[name].add(x.value);
     }
   return [...steine].sort(([a], [b]) => a.localeCompare(b)).flatMap(([id, e]) => {
     const [titel = ""] = e.name, [inschrift = ""] = e.inschrift;
     if (!/stolperstein (?:für )?/i.test(titel) || !inschrift) return [];
-    const name = titel.replace(/^.*?stolperstein (?:für )?/i, "").trim();
+    const name = titel.replace(/^.*?stolperstein (?:für )?/i, "").replace(/ \(\d{4}\)$/, "").trim();
     const adresse = [...e.adresse].sort((a, b) => b.length - a.length || a.localeCompare(b))[0] ?? "";
     const m = /Point\(([\d.]+) ([\d.]+)\)/.exec([...e.punkt].sort()[0] ?? "");
     const { geb, zeilen, tod } = liesInschrift(inschrift, name);
-    return [{ id: id.split("/").at(-1), name, adresse: adresse.split("-->")[0].split(",")[0].trim(), stadtteil: "", zeilen: geb ? [`geb. ${geb}`] : [], punkt: m && [Number(m[2]), Number(m[1])], text: zeilen, tod, verlegt: null }];
+    return [{ id: id.split("/").at(-1), name, adresse: adresse.split("-->")[0].split(",")[0].replace(/ Hstelle /, "/Haltestelle ").trim(), stadtteil: [...e.stadtteil].sort()[0] ?? "", zeilen: geb ? [`geb. ${geb}`] : [], punkt: m && [Number(m[2]), Number(m[1])], text: zeilen, tod, verlegt: null }];
   });
 }
 
@@ -86,8 +86,9 @@ const LADEN = {
   berlin: async () => ({ stand: heute, erste: await wikidata("berlin", "Q64"), zweite: await seiten("berlin", "https://www.stolpersteine-berlin.de/de/stolpersteine-finden?page=#", 0, 1, liesBerlin) }),
   hamburg: async () => ({ stand: heute, erste: await wikidata("hamburg", "Q1055"), zweite: await seiten("hamburg", "https://stolpersteine-hamburg.de/suchergebnisse/p:#", 1, 2, liesHamburg) }),
   koeln,
+  bremen: async () => ({ stand: heute, erste: await wikidata("bremen", "Q24879", true), zweite: await seiten("bremen", "https://stolpersteine-bremen.de/suche.php?site=#", 1, 2, liesBremen) }),
 };
-const QUELLEN = { berlin: ["wikidata-berlin", "berlin"], hamburg: ["wikidata-hamburg", "hamburg"], koeln: ["wikipedia-koeln", "koeln"] };
+const QUELLEN = { berlin: ["wikidata-berlin", "berlin"], hamburg: ["wikidata-hamburg", "hamburg"], koeln: ["wikipedia-koeln", "koeln"], bremen: ["wikidata-bremen", "bremen"] };
 
 export function aufbereitet(t, stadt) {
   const basis = STAEDTE.find(s => s.id === stadt)?.linkBasis;
