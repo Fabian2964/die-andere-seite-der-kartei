@@ -18,6 +18,11 @@
 | Fotos der Steine | anschaulich | nicht umgesetzt, Lizenz je Bild verschieden |
 | Rangliste der Straßen | Vergleich | nicht umgesetzt, wäre dem Thema nicht angemessen und spiegelt nur, wo Steine verlegt wurden |
 | Weitere Städte | mehr Leser | später, erst wenn es dort eine zweite Quelle gibt |
+| Eine Suche über alle Städte, auch nach Geburtsnamen | kein Umweg über die Stadtwahl | umgesetzt am 30.12.2026, 6.975 Einträge nennen einen Geburtsnamen |
+| Alter bei der Deportation, Haushalte zusammen | macht Schicksale greifbar | umgesetzt, nur bei eindeutigen Angaben gerechnet |
+| Heute vor … Jahren | Anlass, wiederzukommen | umgesetzt |
+| Hintergrund einklappen, Lebensweg auf Fingertipp | Startseite am Handy halb so lang | umgesetzt |
+| Nächste Adressen zu einer Straße ohne Eintrag | Antwort für jede Adresse | offen, braucht ein Straßenverzeichnis mit Lage. Bis dahin führt die Seite zum Standort und zu den Stadtteilen |
 
 ## Abo
 

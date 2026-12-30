@@ -18,21 +18,19 @@
 </header>
 <p id="warnung" class="karte warnung" role="status" hidden>Diese Daten sind älter als vorgesehen. Bitte prüfen Sie Angaben bei den verlinkten Quellen.</p>
 
-<div id="staedte" class="staedte" role="group" aria-label="Stadt wählen"></div>
-
 <form id="form" role="search" autocomplete="off">
   <label for="eingabe">Wer wohnte in Ihrer Straße?</label>
   <div class="suchzeile">
     <div class="feld">
-      <input id="eingabe" type="text" role="combobox" aria-expanded="false" aria-controls="vorschlaege" aria-autocomplete="list" placeholder="Straße, Stadtteil oder Name" spellcheck="false" enterkeyhint="search">
+      <input id="eingabe" type="text" role="combobox" aria-expanded="false" aria-controls="vorschlaege" aria-autocomplete="list" placeholder="Straße, Ort oder Name" spellcheck="false" enterkeyhint="search">
       <ul id="vorschlaege" role="listbox" aria-label="Vorschläge" hidden></ul>
     </div>
     <button id="naehe" type="button">In meiner Nähe</button>
   </div>
-  <div id="einstieg" class="chips" aria-label="Beispiele" role="group"></div>
 </form>
+<div id="staedte" class="chips" role="group" aria-label="Stadt wählen"></div>
 
-<div class="spalten">
+<div class="spalten" id="spalten">
 <section id="ergebnis" aria-live="polite" aria-label="Ergebnis"><p class="hinweis" id="leer">Die Daten werden geladen.</p></section>
 <section class="kartenspalte" aria-label="Karte">
   <figure>
@@ -45,14 +43,14 @@
 </section>
 </div>
 
-<section aria-labelledby="t-tage">
-  <h2 id="t-tage">Deportationen</h2>
+<details class="mehr">
+  <summary><h2 id="t-tage">Deportationen</h2></summary>
   <p id="tageText"></p>
   <ol id="tage" class="karte balken"></ol>
-</section>
+</details>
 
-<section aria-labelledby="t-geld">
-  <h2 id="t-geld">Nach 1945: Entschädigung auf Antrag</h2>
+<details class="mehr">
+  <summary><h2>Nach 1945: Entschädigung auf Antrag</h2></summary>
   <p>Geld bekam in der Bundesrepublik nur, wer einen Antrag stellte. Weniger als die Hälfte der Anträge wurde zuerkannt.</p>
   <div class="karte">
     <p><strong id="antraege"></strong> Anträge nach dem Bundesentschädigungsgesetz, 1953 bis 1987</p>
@@ -64,18 +62,19 @@
     <div class="karte"><p class="gross" id="haft"></p><p>gab es für jeden vollen Monat Freiheitsentziehung. Für ein Jahr waren das <span id="haftjahr"></span>.</p></div>
     <div class="karte"><p class="gross">1956</p><p>entschied der Bundesgerichtshof, Sinti und Roma seien erst ab März 1943 aus rassischen Gründen verfolgt worden. Für die Zeit davor gingen sie damit in der Regel leer aus. 1963 gab das Gericht diese Rechtsprechung auf.</p></div>
   </div>
-</section>
+</details>
 
-<section aria-labelledby="akte">
-  <h2 id="akte">So finden Sie eine Entschädigungsakte</h2>
+<details class="mehr" id="akte">
+  <summary><h2>So finden Sie eine Entschädigungsakte</h2></summary>
   <p>Die Akten belegen Haftzeiten, verlorenes Eigentum und die Folgen von Folter. Ob es zu einer bestimmten Person eine Akte gibt, zeigt erst die Suche im Archiv.</p>
   <ol id="schritte" class="karte schritte"></ol>
-</section>
+</details>
 
-<details class="methodik">
-  <summary>Methodik, Quellen und Grenzen</summary>
+<details class="mehr methodik">
+  <summary><h2>Methodik, Quellen und Grenzen</h2></summary>
   <p><strong>Wer hier steht.</strong> Menschen, für die in Frankfurt, Berlin, Hamburg oder Köln ein Stolperstein liegt. Der Stein liegt meist vor der letzten frei gewählten Wohnung. Das ist nur ein Teil der Verfolgten: Steht in Ihrer Straße niemand, heißt das nicht, dass dort niemand verfolgt wurde.</p>
   <p id="abgleichText"></p>
+  <p><strong>Alter und Haushalte.</strong> Das Alter bei der Deportation ist aus Geburt und erster Deportation gerechnet. Steht nur der Jahrgang fest, kann es um ein Jahr abweichen, daher „etwa“. Wer im selben Haus denselben Nachnamen trägt, steht zusammen. Eine Verwandtschaft ist damit nicht belegt.</p>
   <p><strong>Abweichungen.</strong> Nennen die Quellen einen anderen Namen, Geburtstag, Todestag oder eine andere Hausnummer, steht das bei der Person. Welche Angabe stimmt, entscheidet diese Seite nicht. Einzelne Fehler können in beiden Quellen gleich sein. Straßen können heute anders heißen oder anders nummeriert sein.</p>
   <p><strong>Schutz.</strong> Bei Menschen, die noch leben könnten, steht nur das Geburtsjahr. Ihre Eingaben und Ihr Standort bleiben auf Ihrem Gerät.</p>
   <ul id="quellen"></ul>

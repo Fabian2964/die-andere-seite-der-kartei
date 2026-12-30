@@ -1,5 +1,6 @@
 // Suche und Gruppierung ohne Bezug zur Oberfläche. Wird auch vom Abgleich in werkzeug/ genutzt.
 import { meter } from "./geo.js";
+import { geburtsname } from "./leben.js";
 
 export const falte = t => (t ?? "").toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
   .replace(/ł/g, "l").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/ph/g, "f").replace(/[^a-z0-9 ]+/g, " ");
@@ -43,7 +44,7 @@ function trenne(leute) {
 }
 
 const namensteile = new WeakMap();
-const teileVon = p => { if (!namensteile.has(p)) namensteile.set(p, falte(p.n).split(/\s+/)); return namensteile.get(p); };
+const teileVon = p => { if (!namensteile.has(p)) namensteile.set(p, falte(`${p.n} ${geburtsname(p) ?? ""}`).split(/\s+/).filter(Boolean)); return namensteile.get(p); };
 
 export function baueVerzeichnis(personen, offen = {}, gleichnamige = false) {
   const offeneJeStrasse = new Map();
@@ -72,22 +73,22 @@ export function baueVerzeichnis(personen, offen = {}, gleichnamige = false) {
   return { strassen, stadtteile, personen, haeuser: strassen.flatMap(s => s.haeuser) };
 }
 
-// Vorschläge zur Eingabe: erst Straßen, dann Stadtteile, dann Namen.
-export function vorschlaege({ strassen, stadtteile, personen }, eingabe, hoechstens = 8) {
+// Vorschläge zur Eingabe: erst Straßen und Stadtteile, dann Namen, über alle geladenen Städte.
+// Die erste Stadt der Liste ist die gewählte, sie hat bei gleich guten Treffern Vorrang.
+export function vorschlaege(verzeichnisse, eingabe, hoechstens = 8) {
   const roh = langeStrasse(eingabe.replace(/\d.*$/, "")), suche = eng(roh);
   if (suche.length < 2) return [];
-  const rang = text => { const t = eng(text); return t.startsWith(suche) ? 0 : falte(text).split(/\s+/).some(w => w.startsWith(suche)) ? 1 : t.includes(suche) ? 2 : 9; };
-  const finde = (liste, art, text) => liste.map(e => ({ art, e, r: rang(text(e)) })).filter(x => x.r < 9)
-    .sort((a, b) => a.r - b.r || b.e.anzahl - a.e.anzahl || text(a.e).localeCompare(text(b.e), "de"));
-  const orte = [...finde(stadtteile, "stadtteil", s => s.name), ...finde(strassen, "strasse", s => s.name)].sort((a, b) => a.r - b.r);
-  const worte = falte(roh).split(/\s+/).filter(Boolean);
-  const namen = personen.filter(p => {
-    const teile = teileVon(p);
-    return worte.every(w => teile.some(t => t.startsWith(w)));
-  }).map(e => ({ art: "person", e, r: 1 }));
-  const platz = namen.length ? Math.max(hoechstens - Math.min(namen.length, 3), hoechstens - 3) : hoechstens;
-  const ersteOrte = orte.slice(0, platz);
-  return [...ersteOrte, ...namen.slice(0, hoechstens - ersteOrte.length)].map(({ art, e }) => ({ art, e }));
+  const rang = text => { const t = eng(text); return t === suche ? 0 : t.startsWith(suche) ? 1 : falte(text).split(/\s+/).some(w => w.startsWith(suche)) ? 2 : t.includes(suche) ? 3 : 9; };
+  const worte = falte(roh).split(/\s+/).filter(Boolean), orte = [], namen = [];
+  verzeichnisse.forEach((v, platz) => {
+    const finde = (liste, art) => { for (const e of liste) { const r = rang(e.name.replace(/ \(.*\)$/, "")); if (r < 9) orte.push({ art, e, stadt: v.stadt, r, platz }); } };
+    finde(v.stadtteile, "stadtteil");
+    finde(v.strassen, "strasse");
+    for (const e of v.personen) if (worte.every(w => teileVon(e).some(t => t.startsWith(w)))) namen.push({ art: "person", e, stadt: v.stadt });
+  });
+  orte.sort((a, b) => a.r - b.r || a.platz - b.platz || b.e.anzahl - a.e.anzahl || a.e.name.localeCompare(b.e.name, "de"));
+  const ersteOrte = orte.slice(0, hoechstens - Math.min(namen.length, 3));
+  return [...ersteOrte, ...namen.slice(0, hoechstens - ersteOrte.length)].map(({ art, e, stadt }) => ({ art, e, stadt }));
 }
 
 export const inDerNaehe = (haeuser, ort, umkreis = 1500, hoechstens = 12) => haeuser
