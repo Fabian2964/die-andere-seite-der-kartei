@@ -81,6 +81,29 @@ test("sagt ehrlich, wenn nichts verzeichnet ist", async ({ page }) => {
   await expect(page.locator("#ergebnis .summe")).toContainText("Wählen Sie eine Straße");
 });
 
+test("verliert keine Eingabe, während die Daten noch laden", async ({ page }) => {
+  let los;
+  const warten = new Promise(weiter => { los = weiter; });
+  await page.route("**/daten/*.json", async route => { await warten; await route.continue(); });
+  await page.goto("/");
+  await page.getByRole("combobox").fill("Winsstraße");
+  await page.keyboard.press("Enter");
+  los();
+  await expect(page.locator("#ergebnis h2").first()).toHaveText("Winsstraße");
+  await expect(page.locator(".person").first()).toBeVisible();
+});
+
+test("übernimmt eine Stadtwahl, während die Daten noch laden", async ({ page }) => {
+  let los;
+  const warten = new Promise(weiter => { los = weiter; });
+  await page.route("**/daten/personen.json", async route => { await warten; await route.continue(); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Bremen", exact: true }).click();
+  los();
+  await expect(page.locator("#ganz")).toHaveText("Ganz Bremen");
+  await expect(page.getByRole("heading", { name: "Bremen nach Stadtteil" })).toBeVisible();
+});
+
 test("findet ohne Stadtwahl eine Straße in einer anderen Stadt", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("combobox").fill("Winsstraße");

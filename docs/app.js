@@ -25,6 +25,10 @@ async function lade(datei) {
 
 let verzeichnis, karte, stadt, quellen, werte, auswertungen;
 
+// Das Suchfeld ist sofort bedienbar. Was vor dem Laden eingegeben wird, wartet hierauf.
+let fertig;
+const startklar = new Promise(weiter => { fertig = weiter; });
+
 // Jede Stadt wird einmal geladen: die gewählte sofort, die übrigen, sobald jemand sucht.
 const geladen = new Map(), bereit = new Map();
 function holeStadt(s) {
@@ -148,6 +152,7 @@ function markiere(i) {
 }
 function schlageVor() {
   gezeigt = $("eingabe").value;
+  if (!verzeichnis) return;
   treffer = vorschlaege(durchsuchbar(), gezeigt);
   $("vorschlaege").replaceChildren(...treffer.map((t, i) => {
     const neben = [t.art === "person" ? t.e.a : t.art === "stadtteil" ? `${t.stadt.teil}, ${menschen(t.e.anzahl)}` : menschen(t.e.anzahl), t.stadt.name].join(" · ");
@@ -171,6 +176,7 @@ function bediene() {
   feld.addEventListener("focus", async () => {
     feld.select();
     if (bereit.size === STAEDTE.length) return;
+    await startklar;
     await alleStaedte();
     if (document.activeElement === feld && aktiv < 0 && feld.value && feld.value === gezeigt) schlageVor();
   });
@@ -185,6 +191,7 @@ function bediene() {
     e.preventDefault();
     const text = feld.value.trim();
     if (!text) return;
+    await startklar;
     // Was schon in der Liste steht, gilt. Sonst erst die übrigen Städte abwarten.
     let wahl = treffer[Math.max(aktiv, 0)] ?? vorschlaege(durchsuchbar(), text)[0];
     if (!wahl) {
@@ -195,7 +202,7 @@ function bediene() {
     if (wahl) { await waehle(wahl); springe(); }
     else { schliesse(); zeigeLeer(text); }
   });
-  $("naehe").addEventListener("click", inMeinerNaehe);
+  $("naehe").addEventListener("click", async () => { await startklar; inMeinerNaehe(); });
 }
 
 function inMeinerNaehe() {
@@ -274,13 +281,17 @@ function ausAdresse() {
 }
 
 // Lädt eine Stadt und baut Verzeichnis, Karte und Texte neu auf.
-async function wechsle(neu) {
+// Wechsel laufen nacheinander, damit bei schnellem Tippen der letzte gilt.
+let kette = Promise.resolve();
+const wechsle = neu => kette = kette.catch(() => {}).then(() => baueStadt(neu));
+async function baueStadt(neu) {
   const auswertung = auswertungen.get(neu.id);
   const [neues, kacheln] = await Promise.all([holeStadt(neu), lade(`karte/kacheln-${neu.id}.json`)]);
+  const erste = !stadt;
   stadt = neu;
   verzeichnis = neues;
   schliesse();
-  $("eingabe").value = "";
+  if (!erste) $("eingabe").value = "";
   for (const k of $("staedte").children) k.setAttribute("aria-pressed", String(k.dataset.stadt === stadt.id));
   zeigeTage(auswertung);
   zeigeArchiv();
@@ -298,6 +309,7 @@ const gewaehlteStadt = () => STAEDTE.find(s => s.id === new URLSearchParams(loca
 const LADEFEHLER = "Die Daten konnten nicht geladen werden. Bitte laden Sie die Seite neu.";
 
 try {
+  bediene();
   [quellen, werte] = await Promise.all(["daten/quellen.json", "daten/werte.json"].map(lade));
   auswertungen = new Map(await Promise.all(STAEDTE.map(async s => [s.id, await lade(`daten/${s.auswertung}.json`)])));
   const anzahl = s => auswertungen.get(s.id).bestaetigt;
@@ -306,6 +318,7 @@ try {
     const k = el("button", { type: "button", textContent: s.name });
     k.dataset.stadt = s.id;
     k.onclick = async () => {
+      await startklar;
       try { await wechsle(s); } catch (fehler) { console.error(fehler); return melde("Nicht geladen", LADEFEHLER); }
       history.replaceState(null, "", location.pathname + (s === STAEDTE[0] ? "" : `?stadt=${s.id}`));
       zeigeStart();
@@ -317,10 +330,10 @@ try {
   $("gross").onclick = () => karte.zoome(0.5);
   $("klein").onclick = () => karte.zoome(2);
   $("ganz").onclick = () => karte.ganz();
-  bediene();
   window.addEventListener("hashchange", ausAdresse);
   if (!ausAdresse()) zeigeStart();
   document.documentElement.dataset.bereit = "1";
+  fertig();
 } catch (fehler) {
   console.error(fehler);
   $("ergebnis").replaceChildren(el("p", { textContent: LADEFEHLER }));
