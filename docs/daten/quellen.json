@@ -254,5 +254,53 @@
   "abgerufen": "2026-12-26",
   "rhythmus": "bei Gesetzesänderung",
   "hoechstalterMonate": 120
+ },
+ {
+  "id": "wikidata-bremen",
+  "name": "Wikidata: Stolpersteine in Bremen",
+  "url": "https://www.wikidata.org/wiki/Q24879",
+  "rolle": "Hauptdaten",
+  "zweck": "Namen, Adressen, Stadtteile, Koordinaten und Wortlaut der Inschriften.",
+  "lizenz": {
+   "name": "CC0 1.0, gemeinfrei",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.de",
+   "status": "frei"
+  },
+  "stand": "2026-12-30",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "bremen",
+  "name": "Projekt Stolpersteine Bremen, Verzeichnis",
+  "url": "https://stolpersteine-bremen.de/suche.php",
+  "rolle": "Hauptdaten",
+  "zweck": "Zweite Quelle für den Abgleich nach Name, Adresse und Geburtsjahr. Die Liste selbst wird hier nicht veröffentlicht, nur Link und einzelne abweichende Angaben sind genannt.",
+  "lizenz": {
+   "name": "keine Angabe, nur Abgleich",
+   "url": "https://stolpersteine-bremen.de/impressum.php",
+   "status": "nur Abgleich"
+  },
+  "stand": "2026-12-30",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "laufend",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "archiv-bremen",
+  "name": "Staatsarchiv Bremen: Leitfaden Entschädigung",
+  "url": "https://www.staatsarchiv.bremen.de/sixcms/media.php/13/Leitfaden%20Entsch%C3%A4digung%202024-04-25.pdf",
+  "rolle": "Ergänzung",
+  "zweck": "Bestand und Zugang der Entschädigungsakten in Bremen",
+  "lizenz": {
+   "name": "Fakten mit Quellenangabe",
+   "url": "https://www.gesetze-im-internet.de/urhg/__51.html",
+   "status": "frei"
+  },
+  "stand": "2024-04-25",
+  "abgerufen": "2026-12-30",
+  "rhythmus": "einmalig",
+  "hoechstalterMonate": 120
  }
 ]

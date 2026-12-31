@@ -3,7 +3,7 @@ name: Daten aktualisieren
 on:
   schedule:
     - cron: "23 5 * * *"
-    - cron: "41 1 2 * *" # Berlin, Hamburg und Köln einmal im Monat
+    - cron: "41 1 2 * *" # Berlin, Hamburg, Köln und Bremen einmal im Monat
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,9 +27,9 @@ jobs:
       - if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 1 2 * *'
         run: |
           node werkzeug/staedte.mjs berlin & a=$!
-          node werkzeug/staedte.mjs koeln && node werkzeug/staedte.mjs hamburg
+          node werkzeug/staedte.mjs koeln && node werkzeug/staedte.mjs hamburg && node werkzeug/staedte.mjs bremen
           wait $a
-          node werkzeug/karte.mjs berlin && node werkzeug/karte.mjs hamburg && node werkzeug/karte.mjs koeln
+          node werkzeug/karte.mjs berlin && node werkzeug/karte.mjs hamburg && node werkzeug/karte.mjs koeln && node werkzeug/karte.mjs bremen
       - run: npm test
       - run: npm run pruefen
       - run: |

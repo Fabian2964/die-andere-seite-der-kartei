@@ -15,7 +15,8 @@ a{color:var(--blau)}
 .vorspann{font-size:clamp(18px,4.4vw,21px);color:var(--grau);max-width:44ch}
 .hinweis{color:var(--grau);font-size:14px;margin:8px 0}
 .summe{font-size:19px}
-main>section,main>details{margin-top:56px}
+main>details{margin-top:12px}
+.spalten+details{margin-top:48px}
 button{font:inherit;color:var(--blau);background:var(--karte);border:0;border-radius:12px;min-height:44px;padding:8px 16px;cursor:pointer}
 :is(input,button,summary,a):focus-visible{outline:3px solid var(--blau);outline-offset:2px}
 .karte,details{background:var(--karte);border-radius:14px}
@@ -23,13 +24,7 @@ button{font:inherit;color:var(--blau);background:var(--karte);border:0;border-ra
 .warnung{color:var(--rot);font-weight:600}
 [hidden]{display:none!important}
 
-.staedte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:24px;padding:4px;background:var(--feld);border-radius:14px}
-.staedte button{background:none;color:var(--text);padding:6px 4px;line-height:1.25;border-radius:10px}
-.staedte button span{display:block;font-weight:600}
-.staedte button small{color:var(--grau);font-size:13px;font-variant-numeric:tabular-nums}
-.staedte button[aria-pressed=true]{background:var(--karte);box-shadow:0 1px 4px rgb(0 0 0/.18)}
-@media (max-width:359px){.staedte{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:820px){.staedte{max-width:640px}}
+.chips button[aria-pressed=true]{background:var(--text);color:var(--bg);font-weight:600}
 
 #form{margin-top:24px}
 #form label{display:block;font-weight:600;margin-bottom:8px}
@@ -43,7 +38,7 @@ button{font:inherit;color:var(--blau);background:var(--karte);border:0;border-ra
 #vorschlaege li:hover,#vorschlaege li[aria-selected=true]{background:var(--feld)}
 #vorschlaege small{color:var(--grau);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips button{background:var(--feld);color:var(--text);font-size:15px;padding:6px 14px}
+.chips button{min-height:44px;background:var(--feld);color:var(--text);font-size:15px;padding:6px 14px}
 
 .spalten{display:grid;gap:24px 32px;grid-template-columns:minmax(0,1fr);margin-top:32px}
 #karte{position:relative;height:300px;border-radius:14px;overflow:hidden;background:var(--feld)}
@@ -54,15 +49,28 @@ figure{margin:0}
 .zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
 .zoom button{padding:0 14px;box-shadow:0 1px 5px rgb(0 0 0/.3);font-size:15px}
 @media (prefers-color-scheme:dark){.grund{filter:invert(1) hue-rotate(180deg) brightness(.85)}}
-@media (max-width:819px){.kartenspalte{grid-row:1}}
+@media (max-width:819px){.kartenspalte{grid-row:1}.start .kartenspalte{grid-row:auto}}
 @media (min-width:820px){.spalten{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kartenspalte figure{position:sticky;top:16px}#karte{height:min(560px,calc(100vh - 90px))}}
 
 .haus{margin-top:12px}
 .haus ul{list-style:none;margin:0;padding:0}
-.person{padding:12px 0;border-top:1px solid var(--linie)}
+.person{border-top:1px solid var(--linie)}
+.person details{background:none;border-radius:0}
+.person summary{display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:0 12px;align-items:center;padding:10px 0;color:var(--text);font-weight:400;list-style:none}
+.person summary::-webkit-details-marker{display:none}
+.person summary::after{content:"";grid-column:2;grid-row:1/3;width:8px;height:8px;border:solid var(--mittel);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.person details[open]>summary::after{transform:rotate(225deg)}
+.person summary span{color:var(--grau);font-size:15px}
+.haushalt{margin:14px 0 4px;font-size:15px;color:var(--grau);font-weight:600}
+.haus .gruppe{border-left:3px solid var(--linie);padding-left:12px;margin-bottom:12px}
+.heute{margin-bottom:32px}
+.heute h2+p{margin-top:0}
+.heute ul{list-style:none;margin:0;padding:0}
+.heute li{padding:8px 0;border-top:1px solid var(--linie)}
+.heute li button{padding:0;min-height:32px;text-align:left;font-weight:600;border-radius:4px}
+.heute li p{margin:0}
 .haus h3{padding-bottom:12px;color:var(--grau);font-size:15px}
-.person:last-child{padding-bottom:0}
-.person p{margin:2px 0 4px}
+.person details>p{margin:0 0 4px}
 .person a{display:inline-block;padding:4px 0;font-size:15px}
 .person.gesucht h4{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--rot)}
 .person .abweichung{font-size:14px;background:var(--gelb);color:var(--gelbtext);border-radius:8px;padding:6px 10px;margin:6px 0}
@@ -94,7 +102,11 @@ figure{margin:0}
 .schritte{margin:16px 0 0;padding-left:40px;display:grid;gap:14px}
 .schritte li::marker{font-weight:700;color:var(--grau)}
 
+summary h2{display:inline;font-size:inherit;letter-spacing:0}
+.mehr{padding-bottom:1px}
+.mehr>p,.mehr>.fakten,.mehr>.karte{margin-left:16px;margin-right:16px}
+.mehr .karte{background:var(--bg)}
 summary{min-height:44px;padding:11px 16px;cursor:pointer;color:var(--blau);font-weight:600}
-.methodik p{padding:0 16px;font-size:16px}
+.methodik p{font-size:16px}
 .methodik ul{margin:0 0 12px;padding:0 16px 0 36px;font-size:15px;display:grid;gap:8px;overflow-wrap:anywhere}
 .fuss{margin-top:24px}

@@ -25,6 +25,17 @@ export function liesHamburg(html) {
   return { personen, letzte: Math.max(...[...html.matchAll(/\/p:(\d+)/g)].map(m => Number(m[1]))) };
 }
 
+// Dieselbe Adresse, andere Schreibweise als in Wikidata.
+const wieWikidata = a => a.replace(/str\.(?=\d)/g, "str. ").replace(/(^|[\s/])Gr\. /g, "$1Große ").replace(/^St\.-(?=.*-Str)/, "Sankt-").replace(/^Aschenburg\/Ecke Faulenstraße$/, "Faulenstraße/Aschenburg").replace(/^Stiftungsweg 2 \((Egestorff-Stiftung)\)$/, "$1");
+// Nennt keinen Stadtteil, der kommt aus Wikidata.
+export function liesBremen(html) {
+  const personen = [...html.matchAll(/<tr>((?:<td class='row_\d'><a href='detail\.php\?id=\d+'>[^<]*<\/a><\/td>){3}.*?)<\/tr>/gs)].map(([, zeile]) => {
+    const [nachname, vorname, strasse, jahr = ""] = [...zeile.matchAll(/<td[^>]*>(.*?)<\/td>/gs)].map(m => entziffere(m[1]));
+    return { ...person(`${vorname} ${nachname}`, wieWikidata(strasse), "", /\d{4}/.exec(jahr)?.[0] ?? "", `https://stolpersteine-bremen.de/detail.php?id=${/id=(\d+)/.exec(zeile)[1]}`), name: `${nachname}, ${vorname}` };
+  });
+  return { personen, letzte: Math.max(...[...html.matchAll(/[?&;]site=(\d+)/g)].map(m => Number(m[1]))) };
+}
+
 export function liesKoelnListe({ features }) {
   return features.filter(f => f.attributes.name).map(({ attributes: a }) => ({ name: a.name, anzeige: a.name, adresse: a.adresse_original ?? "", stadtteil: a.stadtteil, geboren: "", tod: "", schicksal: "", verlegt: "", link: a.url }));
 }

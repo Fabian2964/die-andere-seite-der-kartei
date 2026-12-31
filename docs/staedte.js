@@ -50,4 +50,15 @@ export const STAEDTE = [
       ["Akte einsehen.", "Personenbezogene Akten sind in Nordrhein-Westfalen bis zehn Jahre nach dem Tod geschützt, bei unbekanntem Todesjahr bis hundert Jahre nach der Geburt."],
     ],
   },
+  {
+    id: "bremen", name: "Bremen", datei: "bremen", auswertung: "bremen-auswertung", mitte: [53.08, 8.8],
+    teil: "Stadtteil", teile: "Stadtteile", tod: STEIN,
+    linkBasis: "https://stolpersteine-bremen.de/detail.php?id=", linkText: "Mehr bei Stolpersteine Bremen",
+    quellen: ["wikidata-bremen", "bremen"],
+    archiv: [
+      NOTIEREN(true),
+      ["Im Staatsarchiv Bremen suchen.", "Die Entschädigungsakten des Landesamts für Wiedergutmachung liegen im Bestand 4,54. Für die gezielte Suche rät das Archiv zu einer schriftlichen Anfrage oder zur Beratung vor Ort. ", ["Leitfaden des Archivs", "https://www.staatsarchiv.bremen.de/sixcms/media.php/13/Leitfaden%20Entsch%C3%A4digung%202024-04-25.pdf"]],
+      NICHTS_GEFUNDEN,
+    ],
+  },
 ];

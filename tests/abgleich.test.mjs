@@ -84,7 +84,7 @@ test("findet Straßen, Stadtteile und Namen", () => {
   const v = baueVerzeichnis([p("Anna Müller", "Große Teststraße 10", "Nord", [50.1, 8.6]), p("Bodo Stern", "Große Teststraße 9", "Nord"), p("Carl Test", "Grosse Teststr. 9", "Süd"), p("Dora Weg", "Weg 1", "Süd", [50.2, 8.6])], { "Weg 3": 2 });
   assert.deepEqual(v.strassen.map(s => [s.name, s.anzahl, s.offen]), [["Große Teststraße", 3, 0], ["Weg", 1, 2]]);
   assert.deepEqual(v.strassen[0].haeuser.map(h => h.personen.length), [2, 1]);
-  const erste = t => { const [x] = vorschlaege(v, t); return x && (x.e.name ?? x.e.n); };
+  const erste = t => { const [x] = vorschlaege([v], t); return x && (x.e.name ?? x.e.n); };
   assert.equal(erste("grosse teststr. 9"), "Große Teststraße");
   assert.equal(erste("mueller"), "Anna Müller");
   assert.equal(erste("süd"), "Süd");

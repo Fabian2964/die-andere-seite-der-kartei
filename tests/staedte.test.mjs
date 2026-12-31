@@ -5,7 +5,7 @@ import { STAEDTE } from "../docs/staedte.js";
 import { baueVerzeichnis } from "../docs/suche.js";
 import { gleicheAb } from "../werkzeug/abgleich.mjs";
 import { deportation, liesInschrift } from "../werkzeug/inschrift.mjs";
-import { liesBerlin, liesHamburg, liesKoeln } from "../werkzeug/listen.mjs";
+import { liesBerlin, liesBremen, liesHamburg, liesKoeln } from "../werkzeug/listen.mjs";
 import { aufbereitet, deportationen } from "../werkzeug/staedte.mjs";
 
 // Alle Personen und Adressen in diesen Tests sind Platzhalter, keine echten Schicksale.
@@ -15,6 +15,7 @@ test("zerlegt Inschriften, ohne den Wortlaut zu ändern", () => {
   assert.deepEqual(liesInschrift("Hier wohnte Bodo Beispiel Jg. 1890 gedemütigt/entrechtet Flucht in den Tod 2.2.1942", "Bodo Beispiel").zeilen, ["Jg. 1890", "Gedemütigt/entrechtet", "Flucht in den Tod 2.2.1942"]);
   assert.deepEqual(liesInschrift("HIER WOHNTE CARL BEISPIEL VERFOLGT EMIGRIERT 1939 ENGLAND ÜBERLEBT", "Carl Beispiel"), { geb: null, zeilen: ["Verfolgt", "Emigriert 1939 England", "Überlebt"], tod: false });
   assert.deepEqual(liesInschrift("Hier wohnte Dora Beispiel Jg. 1900 ‚Polenaktion‘ 1938 Bentschen/Zbaszyn für tot erklärt", "Dora Beispiel").zeilen, ["Jg. 1900", "‚Polenaktion‘ 1938 Bentschen/Zbaszyn", "Für tot erklärt"]);
+  assert.deepEqual(liesInschrift("HIER WOHNTE EMIL BEISPIEL JG. 1900 „SCHUTZHAFT“ 1938 DACHAU TOT 1939", "Emil Beispiel").zeilen, ["Jg. 1900", "„Schutzhaft“ 1938 Dachau", "Tot 1939"]);
 });
 
 test("erkennt Tag, Jahr und Ziel einer Deportation", () => {
@@ -31,6 +32,9 @@ test("liest die Listen der Städte", () => {
   assert.deepEqual([b.personen[0].anzeige, b.personen[0].name, b.personen[0].geboren, b.personen[0].stadtteil], ["Anna Beispiel (geb. Muster)", "Beispiel, Anna", "1880", "Mitte"]);
   const h = liesHamburg(`<li><p class="name"> <a href="https://stolpersteine-hamburg.de/item/bodo--1" class="x">Bodo Beispiel</a></p><p class="address">Altona<br> Testweg 2</p><p class="year">geb. 1890</p></li><a href="/p:191">`);
   assert.deepEqual([h.letzte, h.personen[0].adresse, h.personen[0].stadtteil, h.personen[0].geboren], [191, "Testweg 2", "Altona", "1890"]);
+  const zelle = t => `<td class='row_0'><a href='detail.php?id=7'>${t}</a></td>`;
+  const br = liesBremen(`<table><tr>${zelle("ter Beispiel")}${zelle("Anna")}${zelle("Gr. Teststr.4/6")}<td class='row_0r'><a href='detail.php?id=7'>*1880</a></td></tr></table><a href="?site=29&amp;such_name=">`);
+  assert.deepEqual([br.letzte, br.personen[0].name, br.personen[0].adresse, br.personen[0].geboren, br.personen[0].link], [29, "ter Beispiel, Anna", "Große Teststr. 4/6", "1880", "https://stolpersteine-bremen.de/detail.php?id=7"]);
   const [k] = liesKoeln(`{| class="wikitable"
 ! Bild
 ! Name sowie Details zur Inschrift
@@ -66,7 +70,7 @@ test("trennt gleichnamige Straßen in verschiedenen Ortsteilen", () => {
   assert.equal(new Set(v.haeuser.map(h => h.id)).size, 3);
 });
 
-const GRENZEN = { berlin: [52.33, 52.7, 13.05, 13.78], hamburg: [53.38, 53.98, 8.4, 10.35], koeln: [50.82, 51.09, 6.76, 7.17] };
+const GRENZEN = { berlin: [52.33, 52.7, 13.05, 13.78], hamburg: [53.38, 53.98, 8.4, 10.35], koeln: [50.82, 51.09, 6.76, 7.17], bremen: [53.0, 53.24, 8.48, 9.0] };
 for (const stadt of STAEDTE.slice(1)) test(`die Daten für ${stadt.name} sind in sich stimmig`, () => {
   const lies = d => JSON.parse(readFileSync(new URL(`../docs/${d}`, import.meta.url), "utf8"));
   const personen = lies(`daten/${stadt.datei}.json`), a = lies(`daten/${stadt.auswertung}.json`), [sued, nord, west, ost] = GRENZEN[stadt.id];
